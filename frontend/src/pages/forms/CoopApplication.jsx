@@ -4,7 +4,6 @@ import { signIn } from '../../services/authService';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { applicationSubmit, updateApplication, getID } from '../../services/formServices';
-import ReturnButton from '../../assets/returnButton.svg'
 import { useAuth } from '../../context/authContext';    
 
 function Application() {
@@ -97,9 +96,6 @@ function Application() {
                     rightPanel={
                         
                         <form id='application-container' onSubmit={handleSubmit}>
-                            <div className='app-home-button' onClick={() => navigate('/student')}>
-                                <img src={ReturnButton} className='home-icon'></img>                    
-                            </div>
                             <div id='apply-field-1'>
                                 <div className='apply-input-field-1'>
                                     <label>First Name</label>
@@ -220,4 +216,4 @@ function Application() {
 } 
 
 
-export default Application; 
+export default Application;

@@ -12,8 +12,10 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    flex: 1;
     width: 100%;
-    height: 100%;
+    padding: 16px 0;
+    gap: clamp(8px, calc(4.8vh - 23px), 60px);
     border: 1px solid black;
 }
 
@@ -27,7 +29,7 @@ body {
 #progress-container input[type="email"] {
     box-sizing: border-box;
     width: 100%;
-    height: 50%;
+    height: clamp(32px, 5.6vh, 76px);
     font-size: 0.95em;
     font-family: "Inter", "Roboto", "Helvetica";
     padding-left: 10px;
@@ -58,7 +60,6 @@ body {
     justify-content: flex-end;
     align-items: center;
     width: 80%;
-    height: 14%;
     gap: 5%;
 }
 
@@ -68,7 +69,7 @@ body {
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-width: 0;
     flex: 1;
     gap: 5px;
 }
@@ -81,7 +82,7 @@ body {
     height: auto;       
     min-height: 60px;  
     gap: 10px;          
-    margin-top: 10px;
+    margin-top: 6px;
 }
 
 .progress-error {
@@ -108,4 +109,60 @@ body {
 
 .blue-button:hover {
     background-color: #093a85;
+}
+
+@media (max-width: 1100px) {
+    #progress-field-1,
+    #progress-field-2,
+    #progress-field-3,
+    #progress-field-4,
+    #progress-field-5,
+    #progress-field-7,
+    #progress-field-6 {
+        width: 88%;
+    }
+
+    #progress-field-1,
+    #progress-field-2,
+    #progress-field-3,
+    #progress-field-4,
+    #progress-field-5,
+    #progress-field-7 {
+        align-items: flex-end;
+    }
+
+    #progress-container input[type="text"],
+    #progress-container input[type="email"],
+    #progress-container label {
+        font-size: 0.8rem;
+    }
+
+    #progress-container input[type="text"],
+    #progress-container input[type="email"] {
+        text-overflow: ellipsis;
+    }
+}
+
+@media (max-width: 600px) {
+    #progress-field-1,
+    #progress-field-2,
+    #progress-field-3,
+    #progress-field-4,
+    #progress-field-5,
+    #progress-field-7 {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #progress-container {
+        gap: 16px;
+        padding: 24px 0;
+    }
+
+    #progress-container input[type="text"],
+    #progress-container input[type="email"],
+    #progress-container label {
+        font-size: 0.95rem;
+    }
 }
