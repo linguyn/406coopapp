@@ -154,9 +154,7 @@ userRouter.get('/list', authenticateToken, validatePermissions, validateListRequ
         const filterQuery = getFilterQuery(searchStr, exactFilters, fuzzyFilters);
 
         const Model = getModelByRole(role);
-        const listQuery = Model.find(filterQuery).sort({ [getFieldPath(sortBy)] : order });
-        if (role === "supervisor") { listQuery.populate("interns", "firstName lastName studentId"); }
-        const filteredSortedUsers = await listQuery;
+        const filteredSortedUsers = await Model.find(filterQuery).sort({ [getFieldPath(sortBy)] : order });
 
         const userPromises = filteredSortedUsers.map(async (user) => {
             const sanitizedUser = UserListItemResponse.createUserListItemResponse(user);
@@ -341,7 +339,7 @@ function getFilterQuery(searchStr, exactFilters, fuzzyFilterKeys) {
 userRouter.patch('/:role/:userId', authenticateToken, validateUserUpdate, async (req, res, next) => {
     try {
         const { role, userId } = req.params;
-        const { interns } = req.body;
+        const { supervisorEmail } = req.body;
 
         const Model = getModelByRole(role);
 
@@ -355,16 +353,26 @@ userRouter.patch('/:role/:userId', authenticateToken, validateUserUpdate, async 
                 runValidators: true
             }
         );
-        if (!updatedInfo) { throw new HTTPError("User not found", 404); }
-
-        // a coordinator chose this supervisor's students: release the removed ones, then assign the chosen ones
-        if (role === "supervisor" && req.user.role === "coordinator" && Array.isArray(interns)) {
-            await Student.updateMany({ assignedSupervisor: userId, _id: { $nin: interns } }, { assignedSupervisor: null });
-            await Student.updateMany({ _id: { $in: interns }, isApplicant: false }, { assignedSupervisor: userId });
+        if (supervisorEmail) { //only enter if assigning Student user to a Supervisor user. 
+            const supervisor = await Supervisor.findOne({email: supervisorEmail});
+            updatedInfo = await Model.findByIdAndUpdate(
+                supervisor._id,
+                req.update,
+                {
+                    new: true,
+                    runValidators: true
+                }
+            ); //Anytime a student is assigned to a supervisor, update the number of students that supervisor has.
+            const studentCount = await Student.countDocuments({assignedSupervisor: supervisor._id}); 
+            await Supervisor.findByIdAndUpdate( supervisor._id, {totalStudents: studentCount}, {new: true});
         }
 
         const sanitizedUser = UserResponse.createUserResponse(updatedInfo);
 
+
+        if (!updatedInfo) {
+            throw new HTTPError("User not found", 404);
+        }
         return res.status(200).json({
             user : sanitizedUser
         });
