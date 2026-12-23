@@ -9,118 +9,155 @@ body {
   font-weight: normal;
 }
 
-
-.roles-page {   
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.big-box {
+.roles-page {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-top: 0.5%;
-    width: 99vw;
-    height: 98vh;
-    border: 1px solid #444E5E;
-    border-radius: 1%;
-    overflow: hidden;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: white;
 }
 
-
-.header-box { 
+.roles-header {
+    flex-shrink: 0;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    width: 100%;
-    height: 15vh;
-    border-bottom: 2.5px solid black;
+    height: 84px;
+    padding: 0 64px;
 }
 
-
-.header-box h1 { 
+.roles-brand {
     color: #0C49A6;
-    letter-spacing: -0.2rem;
-    font-size: clamp(1rem, 8vmin, 5rem);
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-
-.main-box-roles { 
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    width: 100%;
-    height: 90vh;
+.roles-signin {
+    margin: 0;
+    color: #5B6678;
+    font-size: 17px;
 }
 
-
-.main-box-roles h1 {
-    font-size: clamp(0.1rem, 8vmin, 3rem);
-    color: #444E5E;
+.roles-signin a {
+    margin-left: 6px;
+    color: #0C49A6;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-
-
-.student-card{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items:center;
-    gap: 30px;
-    width: 30vw;
-    height: 70vh;
+.roles-signin a:hover {
+    text-decoration: underline;
 }
 
-
-.supervisor-card{
+.roles-main {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    align-items:center;
-    gap: 30px;
-    width: 30vw;
-    height: 70vh;
+    padding: 22px 64px 56px;
 }
 
-
-.button-wrapper {
-    position: relative;
-    width: 65%;
-    aspect-ratio: 1 / 1;
-    font-size: clamp(0.1rem, 6vmin, 5rem);
+.roles-main h1 {
+    margin: 0 0 36px;
+    color: #1F2A3A;
+    font-size: clamp(2.25rem, 4vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
-.button-wrapper button {
-    width: 100%;
-    height: 100%;
+.roles-cards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+}
+
+.roles-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 48px 44px;
+    border-radius: 28px;
+}
+
+.roles-student {
     background-color: #0C49A6;
-    border: none;
-    border-radius: 8%;
-    transition: background 0.3s ease-in-out;;
-}
-
-
-.button-wrapper button:hover{
-    background-color: #2d6ed1
-}
-
-.roles-icon{
-    position: absolute;
-    top: 50%; 
-    left: 50%;
-    font-size: 3em;
-    transform: translate(-50%, -50%);
     color: white;
-    pointer-events: none;
 }
 
+.roles-supervisor {
+    background-color: #E6EEFA;
+    color: #1F2A3A;
+}
 
-.main-box-roles p{
-    font-size: clamp(0.1rem, 2.5vmin, 2.5rem);;
-    font-weight: 400;
+.roles-icon {
+    align-self: flex-end;
+    width: 170px;
+    height: 170px;
+}
+
+.roles-card h2 {
+    margin: auto 0 0;
+    color: inherit;
+    font-size: clamp(1.75rem, 3.2vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.roles-card p {
+    max-width: 400px;
+    margin: 12px 0 28px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.roles-student p {
+    color: #D6E3F8;
+}
+
+.roles-supervisor p {
     color: #444E5E;
-    text-align: center;
-    letter-spacing: -0.1rem;
+}
+
+.roles-card button {
+    padding: 19px 38px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.roles-student button {
+    background-color: white;
+    color: #0C49A6;
+}
+
+.roles-student button:hover {
+    background-color: #E6EEFA;
+}
+
+.roles-supervisor button {
+    background-color: #0C49A6;
+    color: white;
+}
+
+.roles-supervisor button:hover {
+    background-color: #173561;
+}
+
+@media (max-width: 800px) {
+    .roles-header,
+    .roles-main {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .roles-cards {
+        grid-template-columns: 1fr;
+    }
 }
