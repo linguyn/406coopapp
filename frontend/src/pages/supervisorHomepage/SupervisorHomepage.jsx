@@ -127,7 +127,7 @@ function SupervisorHomepage() {
                                                 position: 'bottom',
                                                 labels: {
                                                     boxWidth: 12,
-                                                    padding: 60,
+                                                    padding: 20,
                                                     useBorderRadius: true,
                                                     borderRadius: 10,
                                                     font: {

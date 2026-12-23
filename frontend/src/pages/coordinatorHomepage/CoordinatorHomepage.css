@@ -8,16 +8,20 @@ html, body {
     position: relative;
     display: flex;
     flex-direction: column;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .coordinator-bars {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .coordinator-navbar-layout {
-    width: 100vw;
-    height: 10vh;
+    width: 100%;
+    height: max(10vh, 52px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -35,7 +39,7 @@ html, body {
     cursor: pointer;
     border: none;
     color: white;
-    font-size: clamp(0.1rem, 1.3vw, 4rem);
+    font-size: clamp(0.875rem, 1.3vw, 4rem);
     font-family: "Roboto", "Inter", sans-serif;
     letter-spacing: -0.05em;
 }
@@ -50,16 +54,16 @@ html, body {
     position: absolute;
     left: 15px;
     color: white;
-    font-size: clamp(0.1rem, 1.3vw, 4rem);
+    font-size: clamp(0.875rem, 1.3vw, 4rem);
     font-family: "Roboto", "Inter", sans-serif;
 }
 
 .coordinator-sidebar {
-    top: 10vh;
+    top: max(10vh, 52px);
     box-sizing: border-box;
     position: absolute;
-    width: 15vw;
-    height: 90vh;
+    width: max(15vw, 180px);
+    height: max(90vh, 560px);
     background-color: #0C49A6;
     display: flex;
     flex-direction: column;
@@ -83,7 +87,7 @@ html, body {
     border-bottom: 1px solid white;
     white-space: nowrap;
     color: white;
-    font-size: clamp(0.1rem, 1vw, 2rem);
+    font-size: clamp(0.8rem, 1vw, 2rem);
     font-family: "Roboto", "Inter", sans-serif;
     letter-spacing: -0.05em;
     display: flex;
@@ -99,7 +103,8 @@ html, body {
 
 .coordinator-main-outer {
     width: 100%;
-    height: 90vh;
+    height: max(90vh, 560px);
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -116,7 +121,7 @@ html, body {
 }
 
 .coordinator-main-inner h1 {
-    font-size: clamp(0.1rem, 2.3vw, 5rem);
+    font-size: clamp(1.4rem, 2.3vw, 5rem);
     font-family: "Roboto", "Inter", sans-serif;
     letter-spacing: -0.05em;
     color: #6C95BF;
@@ -149,14 +154,13 @@ html, body {
     width: 90%;
     height: 80%;
     margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .coordinator-info-1 h2 {
     margin-top: 8%;
-    font-size: clamp(0.1rem, 1.8vw, 5rem);
+    font-size: clamp(1rem, 1.8vw, 5rem);
     font-family: "Roboto", "Inter", sans-serif;
     font-weight: bold;
     color: #444E5E;
@@ -182,7 +186,7 @@ html, body {
 
 .coordinator-i2-f1 h2 {
     padding-left: 20px;
-    font-size: clamp(0.1rem, 1.3vw, 3rem);
+    font-size: clamp(0.9rem, 1.3vw, 3rem);
     font-weight: 200;
     letter-spacing: -0.04rem;
     color: #444E5E;
@@ -228,16 +232,17 @@ html, body {
 }
 
 .coordinator-info-descr {
-    font-size: clamp(0.1rem, 1.4vw, 4rem);
+    font-size: clamp(0.8rem, 1.4vw, 4rem);
     font-family: "Inter", "Roboto", sans-serif;
     letter-spacing: -0.05em;
     color: #444E5E;
     font-weight: bold;
     text-align: center;
+    line-height: 1.2;
 }
 
 .coordinator-info-stats {
-    font-size: clamp(0.1rem, 3vw, 4rem);
+    font-size: clamp(1.5rem, 3vw, 4rem);
     font-family: "Roboto", "Inter", sans-serif;
     letter-spacing: -0.05em;
     color: #DCD865;
@@ -261,7 +266,7 @@ html, body {
     text-align: center;
     letter-spacing: -0.04rem;
     font-family: "Roboto", "Inter", sans-serif;
-    font-size: clamp(0.1rem, 2vw, 3rem);
+    font-size: clamp(1.1rem, 2vw, 3rem);
     font-weight: bold;
     padding: 5% 0;
 }
@@ -277,7 +282,102 @@ html, body {
     text-align: center;
     padding: 18px 10px;
     font-family: "Roboto", "Inter", sans-serif;
-    font-size: clamp(0.1rem, 1.1vw, 2rem);
+    font-size: clamp(0.8rem, 1.1vw, 2rem);
     font-weight: 500;
     color: #444E5E;
+}
+
+.coordinator-chart-container canvas {
+    position: absolute;
+    inset: 0;
+}
+
+@media (max-width: 1100px) {
+    .coordinator-navbar-layout {
+        gap: 4px;
+    }
+
+    .coordinator-navbar-layout button {
+        padding: 12px 14px;
+    }
+
+    .coordinator-sidebar button {
+        width: 90%;
+        height: auto;
+        padding: 12px 8px;
+    }
+
+    .coordinator-info-1 {
+        padding: 0 10px 10px;
+    }
+
+    .coordinator-info-2 {
+        gap: 30px;
+    }
+
+    .coordinator-info-box-1,
+    .coordinator-info-box-2 {
+        width: 47%;
+    }
+
+    .coordinator-record-table td {
+        padding: 10px 6px;
+    }
+}
+
+@media (max-width: 800px) {
+    .coordinator-main-outer,
+    .coordinator-main-inner,
+    .coordinator-info,
+    .coordinator-info-2 {
+        height: auto;
+    }
+
+    .coordinator-main-outer {
+        padding: 12px 0;
+    }
+
+    .coordinator-info {
+        flex-direction: column;
+        gap: 20px;
+        padding-bottom: 20px;
+    }
+
+    .coordinator-info-1,
+    .coordinator-info-2,
+    .coordinator-info-3 {
+        width: 92%;
+        margin: 0;
+    }
+
+    .coordinator-info-1 {
+        height: 420px;
+    }
+
+    .coordinator-info-1 h2 {
+        margin: 20px 0 10px;
+    }
+
+    .coordinator-info-2 {
+        gap: 16px;
+    }
+
+    .coordinator-i2-f2,
+    .coordinator-i2-f3 {
+        height: 120px;
+    }
+
+    .coordinator-info-3 {
+        height: auto;
+    }
+
+    .coordinator-record-header {
+        padding: 16px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .coordinator-navbar-layout button:not([name="coordinator-burger"]) {
+        display: none;
+    }
 }

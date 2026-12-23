@@ -135,7 +135,7 @@ function CoordinatorHomepage() {
                                                 position: 'bottom',
                                                 labels: {
                                                     boxWidth: 12,
-                                                    padding: 40,
+                                                    padding: 20,
                                                     useBorderRadius: true,
                                                     borderRadius: 10,
                                                     font: {
