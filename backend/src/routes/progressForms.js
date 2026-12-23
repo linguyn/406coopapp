@@ -5,6 +5,7 @@ import { isValidEmail } from '../validate-services.js';
 import { HTTPError } from '../errors.js';
 import { authenticateToken } from '../server.js';
 import ProgressForm from '../models/ProgressForm.js';
+import Supervisor from '../models/Supervisor.js';
 import { getUserByEmail } from './user.js';
 
 /**
@@ -49,7 +50,9 @@ progressFormsRouter.post('/submit', authenticateToken, async (req, res, next) =>
 
         const studentUser = await getUserByEmail("student", schoolEmail);
         if (!studentUser) { throw new HTTPError("Student not found", 404); }
-        const supervisorUser = await getUserByEmail("supervisor", supervisorName);
+        
+        if (req.user.role !== "supervisor") {throw new HTTPError("Only supervisors can submit progress forms", 403)}
+        const supervisorUser = await Supervisor.findById(req.user.userId); 
         if (!supervisorUser) { throw new HTTPError("Supervisor not found", 404); }
 
         const newProgressForm = new ProgressForm({ ...req.body, assignedStudent: studentUser._id, assignedSupervisor: supervisorUser._id });

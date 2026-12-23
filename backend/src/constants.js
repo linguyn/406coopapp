@@ -65,6 +65,14 @@ export const LIST_CRITERIA = {
     order : ["asc", "desc"]
 };
 
+export const NESTED_FIELDS = { 
+    program: "academics.program", 
+    year: "academics.year", 
+    gpa: "academics.gpa",
+    applications: "termActivity.applications"
+}
+
+
 export const API = {
     prefixes : {
         user : "/api/user",

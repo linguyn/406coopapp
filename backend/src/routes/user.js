@@ -1,7 +1,7 @@
 import express from 'express';
 import { validateUserUpdate, validateListRequest, validatePermissions } from '../middleware/validation.js';
 import { authenticateToken } from '../server.js';
-import { USER_DETAILS, LIST_CRITERIA } from '../constants.js';
+import { USER_DETAILS, LIST_CRITERIA, NESTED_FIELDS } from '../constants.js';
 import Student from '../models/Student.js';
 import Coordinator from '../models/Coordinator.js';
 import Supervisor from '../models/Supervisor.js';
@@ -154,7 +154,7 @@ userRouter.get('/list', authenticateToken, validateListRequest, async (req, res,
         const filterQuery = getFilterQuery(searchStr, exactFilters, fuzzyFilters);
 
         const Model = getModelByRole(role);
-        const filteredSortedUsers = await Model.find(filterQuery).sort({ [sortBy] : order });
+        const filteredSortedUsers = await Model.find(filterQuery).sort({ [getFieldPath(sortBy)] : order });
 
         const userPromises = filteredSortedUsers.map(async (user) => {
             const sanitizedUser = UserListItemResponse.createUserListItemResponse(user);
@@ -199,14 +199,18 @@ export function getModelByRole(role) {
     return Model;
 }
 
-// TODO: move this to a more appropriate place
+
+function getFieldPath(field) {
+    return NESTED_FIELDS[field] || field; 
+}
+
 function extractExactFilters(role, query) {
     const exactFilters = {};
     const allowedFilters = USER_DETAILS.exactFilters[role];
     allowedFilters.forEach((key) => {
         const queryValue = query[key];
         if (queryValue) {
-            exactFilters[key] = queryValue;
+            exactFilters[getFieldPath(key)] = queryValue;
         }
     });
     return exactFilters;
