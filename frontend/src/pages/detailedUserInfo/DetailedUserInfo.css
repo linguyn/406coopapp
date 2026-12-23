@@ -129,7 +129,14 @@
     width: 100%;
 }
 
-.single-input input{
+.intern-select{
+    width: 77%;
+    margin-left: 2%;
+    color: #444E5E;
+    font-size: 0.8em;
+}
+
+.single-input > input{
     width: 77%;
     height: 5vh;
     margin-left: 2%;

@@ -2,9 +2,17 @@ import './DetailedUserInfo.css'
 import ReturnButtonIcon from '../../assets/returnButton.svg'
 import HomeButtonIcon from '../../assets/whiteHome.svg'
 import { useLocation, useParams } from 'react-router-dom';
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
+import Select from 'react-select';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 
+
+// the text and value of a student in the interns dropdown
+const toOption = (student) => ({
+    value: student.id || student._id,
+    label: `${student.firstName} ${student.lastName} (${student.studentId})`
+});
 
 // finds the user first, the form is only rendered once the user is available
 function DetailedUserInfo({userData, listType, updateUserInfo}){
@@ -49,7 +57,16 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
     //supervisor fields
     const [company, setCompany] = useState(user.company);
     const [jobTitle, setJobTitle] = useState(user.jobTitle);
-    const [interns, setInterns] = useState(Array.isArray(user.interns) ? user.interns.join(", ") : user.interns || "");
+    const [interns, setInterns] = useState((user.interns || []).map(toOption));
+    const [studentOptions, setStudentOptions] = useState([]);
+
+    // load every co-op student for the interns dropdown
+    useEffect(() => {
+        if (listType !== "supervisor") return;
+        api.get('/user/list?role=student&isApplicant=false')
+            .then((response) => setStudentOptions(response.data.map(toOption)))
+            .catch((error) => console.error('Failed to get students:', error));
+    }, [listType]);
 
     //titles
     const listTypeMap = new Map()
@@ -111,7 +128,7 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
         if (listType === "supervisor") {
             body.company = company;
             body.jobTitle = jobTitle;
-            body.interns = interns.split(',').map(name => name.trim()).filter(name => name !== "");
+            body.interns = interns.map((option) => option.value);
         }
 
         try {
@@ -216,7 +233,7 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
                         {listType === "supervisor" && (
                         <div className='single-input'>
                         <label> Interns: </label>
-                        <input type='text' value={interns} onChange={(e) => setInterns(e.target.value)}placeholder="Separate names with commas (e.g. Jin-woo, Bethany, Layla)"></input>
+                        <Select className='intern-select' isMulti options={studentOptions} value={interns} onChange={setInterns} placeholder='Search by name or student ID'/>
                         </div>
                         )}
 

@@ -256,7 +256,7 @@ function DataTable(props) {
                                             <div className="table-interns-list">
                                                 {item[column.KEY].map((intern, i) => (
                                                     <div key={intern._id || i} className="table-intern-tag">
-                                                        {typeof intern === 'string' ? intern : intern.fullName || "Unknown"}
+                                                        {intern.firstName} {intern.lastName}
                                                     </div>
                                                             ))}
                                             </div>

@@ -12,12 +12,18 @@ const supervisor = new supervisorSchema({
     jobTitle: {type: String,},
     location: {type: String,},
     status: { type: String, default: "inactive"},
-    interns: { type: [String], default: []},
 
     totalStudents: {type: Number, default: 0},
     submittedReports: {type: Number, default: 0},
     
 }, { timestamps: true });
+
+// interns are the students whose assignedSupervisor is this supervisor
+supervisor.virtual("interns", {
+    ref: "Student",
+    localField: "_id",
+    foreignField: "assignedSupervisor"
+});
 
 const Supervisor = mongoose.model('Supervisor', supervisor);
 
