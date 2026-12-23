@@ -204,6 +204,19 @@ function getFieldPath(field) {
     return NESTED_FIELDS[field] || field; 
 }
 
+// turns { academics: { gpa: "4.0" } } into { "academics.gpa": "4.0" }, so nested fields that were not sent are kept
+function flattenUpdate(update) {
+    const flat = {};
+    for (const [key, value] of Object.entries(update)) {
+        if (["academics", "termActivity", "support"].includes(key) && value && typeof value === "object") {
+            for (const [subKey, subValue] of Object.entries(value)) { flat[`${key}.${subKey}`] = subValue; }
+        } else {
+            flat[key] = value;
+        }
+    }
+    return flat;
+}
+
 function extractExactFilters(role, query) {
     const exactFilters = {};
     const allowedFilters = USER_DETAILS.exactFilters[role];
@@ -334,7 +347,7 @@ userRouter.patch('/:role/:userId', authenticateToken, validateUserUpdate, async 
 
         const updatedInfo = await Model.findByIdAndUpdate(
             userId,
-            req.update,
+            flattenUpdate(req.update),
             {
                 new: true,
                 runValidators: true

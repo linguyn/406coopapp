@@ -27,25 +27,23 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
 
     const navigate = useNavigate();
 
-    const nameArray = user.fullName.split(" ");
-
     //general fields
-    const [firstName, setfirstName] = useState(nameArray[0]);
-    const [lastName, setlastName] = useState(nameArray[1]);
+    const [firstName, setfirstName] = useState(user.firstName);
+    const [lastName, setlastName] = useState(user.lastName);
     const [userID, setUserID] = useState(id);
     const [email, setEmail] = useState(user.email);
     const [status, setStatus] = useState(user.status);
     const [date, setDate] = useState(user.createdAt);
-    const [program, setProgram] = useState(user.academics?.program);
+    const [program, setProgram] = useState(user.academics?.program || "");
 
     //co-op student fields
     const [supervisor, setSupervisor] = useState(user.supervisor);
     const [interviews, setInterviews] = useState(user.termActivity?.interviewed);
     const [applications, setApplications] = useState(user.termActivity?.applications);
     const [workTerms, setWorkTerms] = useState(user.termActivity?.workTerms);
-    const [studentID, setStudentID] = useState(user.studentId);
+    const [studentID] = useState(user.studentId);
     //applicant fields
-    const [year, setYear] = useState(user.academics?.year);
+    const [year, setYear] = useState(user.academics?.year || "");
     const [gpa, setGPA] = useState(user.academics?.gpa || "");
 
     //supervisor fields
@@ -98,24 +96,23 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
 
     //function to allow field change of users
     const handleUpdate = async () => {
-        let body = {
-            firstName: firstName,
-            lastName: lastName,
-            email: email,
-            academics: {
-                program: program,
-                year: Number(year), 
-                gpa: gpa
-            },
+        // only send the fields shown on this page, so the others keep their values
+        const body = { firstName, lastName, email };
 
-            termActivity:{
-                applications: Number(applications),
-                interviewed: Number(interviews)
-            },  
-            company: company,
-            jobTitle: jobTitle,
-            interns: interns.split(',').map(name => name.trim()).filter(name => name !== "")
-        };
+        if (listType === "applicant") {
+            body.academics = { program: program || null, year: year || null, gpa: gpa || null };
+        }
+
+        if (listType === "coop-student") {
+            body.academics = { program: program || null };
+            body.termActivity = { applications: Number(applications) || 0, interviewed: Number(interviews) || 0 };
+        }
+
+        if (listType === "supervisor") {
+            body.company = company;
+            body.jobTitle = jobTitle;
+            body.interns = interns.split(',').map(name => name.trim()).filter(name => name !== "");
+        }
 
         try {
             await updateUserInfo(user.role, id, body);
@@ -179,13 +176,13 @@ function DetailedUserForm({user, id, listType, updateUserInfo}){
                         {listType === "supervisor" && (
                         <div className='single-input'>
                         <label>ID: </label>
-                        <input type='text' value={userID} ></input>
+                        <input type='text' value={userID} readOnly></input>
                         </div>
                         )}
                         {listType != "supervisor" && (
                         <div className='single-input'>
                         <label> ID: </label>
-                        <input type='text' value={studentID} onChange={(e) => setStudentID(e.target.value)}></input>
+                        <input type='text' value={studentID} readOnly></input>
                         </div>
                         )}
 
