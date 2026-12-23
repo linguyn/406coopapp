@@ -7,15 +7,41 @@ body {
   font-weight: normal;
 }
 
+.auth-layout:has(#student-container) {
+    height: 100vh;
+    margin-top: 0;
+    overflow-y: auto;
+    background: linear-gradient(120deg, #EAF2FF 0%, #A9C8F5 55%, #5E97E8 100%);
+}
+
+.auth-layout:has(#student-container) .auth-box {
+    flex-shrink: 0;
+    width: max(80vw, min(700px, 100%));
+    min-width: 0;
+    min-height: 80vh;
+    margin: auto;
+}
+
+.auth-layout:has(#student-container) .auth-left {
+    min-width: 0;
+    height: auto;
+}
+
+.auth-layout:has(#student-container) .auth-right {
+    min-width: 0;
+    height: auto;
+}
+
 #student-container { 
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    flex: 1;
     width: 100%;
-    height: 100%; 
-    gap: 1%;
+    padding: 24px 0;
+    gap: clamp(14px, calc(8vh - 23px), 90px);
 
     border: 1px solid black;
 
@@ -28,10 +54,18 @@ body {
     justify-content: flex-end;
     align-items: center;
     width: 80%;
-    height: 15%;
     gap: 5%;
-}   
-   
+}
+
+#student-container .input-field-1,
+#student-container .input-field-2 {
+    min-width: 0;
+    height: auto;
+}
+
+#student-container .register-icon-field {
+    height: clamp(32px, 4.8vh, 64px);
+}
 
 .input-field-1, .input-field-2 { 
     display: flex;
@@ -80,19 +114,30 @@ body {
 #student-container input {
     box-sizing: border-box;
     width: 100%;
-    height: 40%;
+    height: clamp(32px, 4.8vh, 64px);
     font-size: 0.95em;
-    padding-left: 10px;
-    background-color: rgb(213, 213, 213);
-    border: none;
-    border-radius: 4px; 
+    padding-left: 14px;
+    font-family: "Inter", "Roboto", "Helvetica";
+    color: #1F2A3A;
+    background-color: white;
+    border: 1.5px solid #C7D1E0;
+    border-radius: 10px; 
     transition: background 0.3s;
+}
+
+#student-container input::placeholder {
+    color: #7A8699;
+}
+
+#student-container input:focus::placeholder {
+    color: transparent;
 }
 
 #student-container label {
     font-size: 0.95em;
     font-family: "Inter", "Roboto", "Helvetica";
-    color: #333333;
+    font-weight: 500;
+    color: #33404F;
 }
 
 
@@ -108,7 +153,6 @@ body {
     height: auto;       
     min-height: 60px;  
     gap: 10px;          
-    margin-top: 20px;
  
 }
 
@@ -140,3 +184,68 @@ body {
     background-color: #093a85;
 }
 
+@media (max-width: 1100px) {
+    .auth-layout:has(#student-container) .auth-left {
+        padding: 60px 20px 24px;
+    }
+
+    .auth-layout:has(#student-container) .auth-left h1 {
+        font-size: min(4vw, 2.5rem);
+    }
+
+    #student-field-1,
+    #student-field-2,
+    #student-field-3,
+    #student-field-4 {
+        width: 88%;
+    }
+
+    #student-container input,
+    #student-container label {
+        font-size: 0.8rem;
+    }
+
+    #student-container input {
+        text-overflow: ellipsis;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-layout:has(#student-container) {
+        padding: 16px;
+    }
+
+    .auth-layout:has(#student-container) .auth-box {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .auth-layout:has(#student-container) .auth-left {
+        flex: none;
+        gap: 12px;
+        border-right: 1px solid black;
+        border-bottom: none;
+    }
+
+    .auth-layout:has(#student-container) .auth-left h1 {
+        max-width: none;
+        font-size: 6vw;
+    }
+
+    #student-field-1,
+    #student-field-2,
+    #student-field-3 {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #student-container {
+        gap: 16px;
+    }
+
+    #student-container input,
+    #student-container label {
+        font-size: 0.95rem;
+    }
+}

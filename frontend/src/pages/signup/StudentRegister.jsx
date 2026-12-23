@@ -57,7 +57,7 @@ function StudentRegister()
                                            value={firstName}
                                            onChange={(e) => setFirstName(e.target.value)}
                                            required
-                                           placeholder='First Name (e.g. John)'>
+                                           placeholder='John'>
                                     </input>
                                 </div>
 
@@ -67,7 +67,7 @@ function StudentRegister()
                                            value={lastName}
                                            onChange={(e) => setLastName(e.target.value)}
                                            required
-                                           placeholder='Last Name (e.g. Smith)'></input>
+                                           placeholder='Smith'></input>
                                 </div>
                             </div>
 
@@ -79,7 +79,7 @@ function StudentRegister()
                                            value={email}
                                            onChange={(e) => setEmail(e.target.value)}
                                            required
-                                           placeholder='123@example.com'>
+                                           placeholder='john.smith@example.com'>
                                     </input>
                                 </div>
                                             
@@ -90,7 +90,7 @@ function StudentRegister()
                                            value={studentId}
                                            onChange={(e) => setStudentId(e.target.value)}
                                            required
-                                           placeholder='e.g. 123456789'></input>
+                                           placeholder='123456789'></input>
                                 </div>
                             </div>
 
@@ -103,7 +103,7 @@ function StudentRegister()
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
-                                        placeholder='Enter your password'></input>
+                                        placeholder=''></input>
                                         <FontAwesomeIcon icon={visible ? faEyeSlash : faEye} 
                                                      className='register-icon'
                                                      onClick={() => visible ? setVisible(false) : setVisible(true)}/>
@@ -118,7 +118,7 @@ function StudentRegister()
                                         value={temp}
                                         onChange={(e) => setTemp(e.target.value)}
                                         required
-                                        placeholder='Re-enter your password'></input>
+                                        placeholder=''></input>
                                         <FontAwesomeIcon icon={visibleTemp ? faEyeSlash : faEye} 
                                                      className='register-icon'
                                                      onClick={() => visibleTemp ? setVisibleTemp(false) : setVisibleTemp(true)}/>
