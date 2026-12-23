@@ -5,7 +5,7 @@
     background-color: #0C3E8B;
     position: absolute;
     top:0;
-    width: 100vw;
+    width: 100%;
     height:100vh;
 }
 
@@ -28,11 +28,14 @@
     width: 95%;
     height: 95%;
     border-radius: 20px;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .thank-you-inner-yellow-background img{
     width: 90%;
     height: 100vh;
+    min-height: 0;
 }
 
 .top-wave{
@@ -52,11 +55,14 @@
     -webkit-text-stroke-width: 1px; 
     -webkit-text-stroke-color: #002D72;
 
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0 16px;
 }
 
 .thank-you-inner-text h2{
     text-align: center;
-    font-size: 6rem;
+    font-size: min(6rem, 9vw, 12vh);
     font-weight: bold;
     line-height: 7vh;
     letter-spacing: -3%;
@@ -65,7 +71,7 @@
 
 .thank-you-inner-text p{
     text-align: center;
-    font-size: 1.5rem;
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
     letter-spacing: -5%;
 }
 
@@ -77,13 +83,13 @@
 }
 
 .button-row button{
-    width: 30%;
-    height: 5vh;
+    width: clamp(140px, 30%, 190px);
+    height: max(5vh, 36px);
     border-radius: 20px;
     border: none;
     background-color: #0C3E8B;
     color:white;
-    font-size: 1.5rem;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     letter-spacing: 3%;
     font-family: "DM Serif Text", serif;
     -webkit-text-stroke-width: 1px; 
