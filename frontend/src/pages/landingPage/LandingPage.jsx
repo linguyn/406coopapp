@@ -17,6 +17,8 @@ function LandingPage() {
 
     return (
         <div className='landing-page'>
+            <video className='landing-video' src='/welcome.mp4' autoPlay muted loop playsInline aria-hidden='true'></video>
+
             <header className='landing-header'>
                 <span className='landing-brand'>Co-op Portal</span>
 
