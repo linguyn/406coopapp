@@ -178,6 +178,22 @@ userRouter.get('/list', authenticateToken, validatePermissions, validateListRequ
     }
 });
 
+/**
+ * @api {GET} /api/user/my-students
+ * @description Returns the students assigned to the supervisor who is logged in
+ */
+
+userRouter.get('/my-students', authenticateToken, async (req, res, next) => {
+    try {
+        if (req.user.role !== "supervisor") { throw new HTTPError("Only supervisors have assigned students", 403); }
+
+        const students = await Student.find({ assignedSupervisor: req.user.userId }).sort({ firstName: "asc" });
+        return res.status(200).json(students.map((student) => UserListItemResponse.createUserListItemResponse(student)));
+    } catch (error) {
+        next(error);
+    }
+});
+
 export function getModelByRole(role) {
     let Model;
     if (!role) {

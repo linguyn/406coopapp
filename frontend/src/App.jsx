@@ -3,6 +3,7 @@ import StudentHomepage from './pages/studentHomepage/StudentHomepage';
 import StudentRegister from './pages/signup/StudentRegister';
 import SupervisorHomepage from './pages/supervisorHomepage/SupervisorHomepage';
 import SupervisorRegister from './pages/signup/SupervisorRegister';
+import SupervisorStudents from './pages/supervisorStudents/SupervisorStudents';
 import CoordinatorHomepage from './pages/coordinatorHomepage/CoordinatorHomepage';
 import Roles from './pages/roles/Roles';
 import Application from './pages/forms/CoopApplication';
@@ -158,6 +159,9 @@ function App() {
 
             {/*coop reflection page*/}
             <Route path='/student/reflection' element={<CoopReflection/>}/>
+
+            {/*students assigned to the supervisor*/}
+            <Route path='/supervisor/students' element={<SupervisorStudents/>}/>
 
             {/*student progress page*/}
             <Route path='/supervisor/student-progress' element={<StudentProgress/>}/>
