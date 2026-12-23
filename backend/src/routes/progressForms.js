@@ -4,6 +4,7 @@ export const progressFormsRouter = express.Router();
 import { isValidEmail } from '../validate-services.js';
 import { HTTPError } from '../errors.js';
 import { authenticateToken } from '../server.js';
+import { isValidCaller } from '../middleware/validation.js';
 import ProgressForm from '../models/ProgressForm.js';
 import Supervisor from '../models/Supervisor.js';
 import { getUserByEmail } from './user.js';
@@ -107,17 +108,15 @@ progressFormsRouter.post('/submit', authenticateToken, async (req, res, next) =>
 
 progressFormsRouter.patch('/update/:id', authenticateToken, async (req, res, next) => {
     try {
-        const userId = req.params.id;
-        const updateData = { ...req.body };
+        const progressForm = await ProgressForm.findById(req.params.id);
+        if (!progressForm) { throw new HTTPError("Progress form not found", 404); }
+        if (!isValidCaller(req.user, String(progressForm.assignedSupervisor))) { throw new HTTPError("Missing permissions to update this progress form", 403); }
 
-        if (req.body.schoolEmail) {
-            const studentUser = await getUserByEmail("student", req.body.schoolEmail);
-            if (!studentUser) { throw new HTTPError("Student not found", 404); }
-            updateData.assignedStudent = studentUser._id;
-        }
+        // the owner can't be changed through an update
+        const updateData = { ...req.body, assignedStudent: progressForm.assignedStudent, assignedSupervisor: progressForm.assignedSupervisor };
 
         const updatedProgressForm = await ProgressForm.findByIdAndUpdate(
-            userId,
+            req.params.id,
             updateData,
             {
                 new: true,

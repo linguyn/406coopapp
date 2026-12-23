@@ -4,8 +4,9 @@ export const applicationsRouter = express.Router();
 import { isValidEmail, hasValidReason } from '../validate-services.js';
 import { HTTPError } from '../errors.js';
 import { authenticateToken } from '../server.js';
+import { isValidCaller } from '../middleware/validation.js';
 import Application from '../models/Application.js';
-import { getUserByEmail } from './user.js';
+import Student from '../models/Student.js';
 
 /**
  * @api {POST} /api/applications/submit
@@ -59,7 +60,8 @@ applicationsRouter.post('/submit', authenticateToken, async(req, res, next) => {
         if (typeof eligibility !== "boolean") { throw new HTTPError("Eligibility must be a boolean value", 400); }
         if (!reasonToApply || !hasValidReason(reasonToApply)) { throw new HTTPError("Reason to apply must be 150 words or less", 400); }
 
-        const studentUser = await getUserByEmail("student", schoolEmail);
+        if (req.user.role !== "student") { throw new HTTPError("Only students can submit applications", 403); }
+        const studentUser = await Student.findById(req.user.userId);
         if (!studentUser) { throw new HTTPError("Student not found", 404); }
 
         const newApplication = new Application({ ...req.body, assignedStudent: studentUser._id });
@@ -115,17 +117,15 @@ applicationsRouter.post('/submit', authenticateToken, async(req, res, next) => {
 
 applicationsRouter.patch('/update/:id', authenticateToken, async (req, res, next) => {
     try {
-        const userId = req.params.id;
-        const updateData = { ...req.body };
+        const application = await Application.findById(req.params.id);
+        if (!application) { throw new HTTPError("Application not found", 404); }
+        if (!isValidCaller(req.user, String(application.assignedStudent))) { throw new HTTPError("Missing permissions to update this application", 403); }
 
-        if (req.body.schoolEmail) {
-            const studentUser = await getUserByEmail("student", req.body.schoolEmail);
-            if (!studentUser) { throw new HTTPError("Student not found", 404); }
-            updateData.assignedStudent = studentUser._id;
-        }
+        // the owner can't be changed through an update
+        const updateData = { ...req.body, assignedStudent: application.assignedStudent };
 
         const updatedApplication = await Application.findByIdAndUpdate(
-            userId,
+            req.params.id,
             updateData,
             {
                 new: true,

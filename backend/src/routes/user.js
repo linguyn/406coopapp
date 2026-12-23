@@ -1,5 +1,5 @@
 import express from 'express';
-import { validateUserUpdate, validateListRequest, validatePermissions } from '../middleware/validation.js';
+import { validateUserUpdate, validateListRequest, validatePermissions, isValidCaller } from '../middleware/validation.js';
 import { authenticateToken } from '../server.js';
 import { USER_DETAILS, LIST_CRITERIA, NESTED_FIELDS } from '../constants.js';
 import Student from '../models/Student.js';
@@ -140,7 +140,7 @@ export const userRouter = express.Router();
  *         description: Internal server error
  */
 
-userRouter.get('/list', authenticateToken, validateListRequest, async (req, res, next) => {
+userRouter.get('/list', authenticateToken, validatePermissions, validateListRequest, async (req, res, next) => {
     let { role, searchStr = "", sortBy = "firstName", order = "asc" } = req.query;
 
     // don't fail if optional params are malformed, just assign them to default values
@@ -440,8 +440,19 @@ userRouter.get('/:role/:email', authenticateToken, async(req, res, next) =>{
 
         if (!user) throw new HTTPError("User not found", 404);
 
+        // supervisors can look up a student to fill in a progress form, everyone else only sees their own account
+        const isSupervisorViewingStudent = req.user.role === "supervisor" && role === "student";
+        if (!isValidCaller(req.user, user.id) && !isSupervisorViewingStudent) {
+            throw new HTTPError("Missing permissions to view user", 403);
+        }
+
         const sanitizedUser = UserResponse.createUserResponse(user);
         
+        if (isSupervisorViewingStudent) {
+            const progressForms = await ProgressForm.find({ assignedStudent: user._id, assignedSupervisor: req.user.userId });
+            return res.status(200).json({ user: sanitizedUser, applications: [], progressForms, reflections: [] });
+        }
+
         if (user.role === "student") {
             const applications = await Application.find({assignedStudent: user._id});
             const progressForms = await ProgressForm.find({assignedStudent: user._id});

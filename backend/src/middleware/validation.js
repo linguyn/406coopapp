@@ -64,7 +64,7 @@ const allowedUpdates = {
     adminOther: [...studentFields, ...supervisorFields, "isApplicant", "status", "support"]
 }
 
-function isValidCaller(caller, targetId) {
+export function isValidCaller(caller, targetId) {
     if (caller.role === USER_DETAILS.roles.coordinator || caller.role === USER_DETAILS.roles.admin) { return true; }
     return caller.userId === targetId;
 }

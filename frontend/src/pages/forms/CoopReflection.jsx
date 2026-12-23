@@ -3,9 +3,11 @@ import AuthLayout from '../../components/auth-layout/AuthLayout';
 import { reflectionSubmit, updateReflection, getID } from '../../services/formServices';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/authContext';
 
 
 function CoopReflection() {
+    const { userData } = useAuth();
     const [company, setCompany] = useState('');
     const [supervisor, setSupervisor] = useState('');
     const [jobTitle, setJobTitle] = useState('');
@@ -23,7 +25,7 @@ function CoopReflection() {
 
 
         try {
-            const res = await getID(schoolEmail);
+            const res = await getID(userData.email);
             const data = res.data
 
             const id = data?.reflections?.[0]?._id;

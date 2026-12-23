@@ -34,7 +34,7 @@ function Application() {
         }
 
         try { 
-            const res = await getID(schoolEmail);
+            const res = await getID(userData.email);
             const data = res.data
 
             const id = data?.applications?.[0]?._id;

@@ -4,8 +4,9 @@ export const reflectionsRouter = express.Router();
 import { isValidEmail } from '../validate-services.js';
 import { HTTPError } from '../errors.js';
 import { authenticateToken } from '../server.js';
+import { isValidCaller } from '../middleware/validation.js';
 import Reflection from '../models/Reflection.js';
-import { getUserByEmail } from './user.js';
+import Student from '../models/Student.js';
 
 /**
  * @swagger
@@ -46,7 +47,8 @@ reflectionsRouter.post('/submit', authenticateToken, async (req, res, next) => {
         if (!supported || !supported.trim()) { throw new HTTPError("Support description is required", 400); }
         if (!schoolEmail || !isValidEmail(schoolEmail)) { throw new HTTPError("Valid school email is required", 400); }
 
-        const studentUser = await getUserByEmail("student", schoolEmail);
+        if (req.user.role !== "student") { throw new HTTPError("Only students can submit reflections", 403); }
+        const studentUser = await Student.findById(req.user.userId);
         if (!studentUser) { throw new HTTPError("Student not found", 404); }
 
         const newReflection = new Reflection({ ...req.body, assignedStudent: studentUser._id });
@@ -98,17 +100,15 @@ reflectionsRouter.post('/submit', authenticateToken, async (req, res, next) => {
 
 reflectionsRouter.patch('/update/:id', authenticateToken, async (req, res, next) => {
     try {
-        const userId = req.params.id;
-        const updateData = { ...req.body };
+        const reflection = await Reflection.findById(req.params.id);
+        if (!reflection) { throw new HTTPError("Reflection not found", 404); }
+        if (!isValidCaller(req.user, String(reflection.assignedStudent))) { throw new HTTPError("Missing permissions to update this reflection", 403); }
 
-        if (req.body.schoolEmail) {
-            const studentUser = await getUserByEmail("student", req.body.schoolEmail);
-            if (!studentUser) { throw new HTTPError("Student not found", 404); }
-            updateData.assignedStudent = studentUser._id;
-        }
+        // the owner can't be changed through an update
+        const updateData = { ...req.body, assignedStudent: reflection.assignedStudent };
 
         const updatedReflection = await Reflection.findByIdAndUpdate(
-            userId,
+            req.params.id,
             updateData,
             {
                 new: true,
