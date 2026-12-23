@@ -98,7 +98,7 @@ html, body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #0C49A6;
+    background-color: #0f4595;
     border-top-left-radius: 16px;
 }
 
@@ -129,8 +129,8 @@ html, body {
     padding: 19px 38px;
     border: none;
     border-radius: 12px;
-    background-color: white;
-    color: #0C49A6;
+    background-color: #0C49A6;
+    color: white;
     font-family: inherit;
     font-size: 19px;
     font-weight: 700;
@@ -139,7 +139,7 @@ html, body {
 }
 
 .landing-left button:hover {
-    background-color: #E6EEFA;
+    background-color: #173561;
 }
 
 .landing-card {
@@ -205,7 +205,31 @@ html, body {
 }
 
 .landing-step.current .landing-dot {
+    position: relative;
     border: 8px solid #F2B632;
+    box-shadow: 0 0 10px rgba(242, 182, 50, 0.7);
+}
+
+.landing-step.current .landing-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(transparent 60%, #FFF0B8 92%, transparent);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 8px), black calc(100% - 8px));
+    animation: landing-spin 1.6s linear infinite;
+}
+
+@keyframes landing-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-step.current .landing-dot::after {
+        animation: none;
+    }
 }
 
 .landing-step h3 {
