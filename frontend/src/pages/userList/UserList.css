@@ -1,9 +1,12 @@
 
 .main-page{
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    min-height: 100vh;
+    height: 100vh;
+    padding: 1vh 0;
+    overflow-x: hidden;
+    overflow-y: auto;
     width: 100%;
     background-color: #F8F8F8;
     letter-spacing: -7%;
@@ -11,8 +14,10 @@
 
 .main-box{
     position: relative;
-    height: 98vh;
-    width: 98vw;
+    flex-shrink: 0;
+    min-height: 98vh;
+    width: 98%;
+    padding-bottom: calc(3.3vh + 60px);
     background-color: white;
     border: black 1px solid;
     border-radius: 20px;
@@ -27,18 +32,18 @@
 
 .main-title{
     color: #0C49A6;
-    font-size: 4rem;
+    font-size: clamp(1.6rem, 6vw, 4rem);
     letter-spacing: -5px;
-    margin-top: 4%;
+    margin-top: min(4%, 58px);
     margin-left: 5%;
 }
 
 .homepage{
     display: flex;
     align-items: center;
-    width: 15%;
-    font-size: 2rem;
-    margin-top: 5.5%;
+    flex-shrink: 0;
+    font-size: clamp(1rem, 2.3vw, 2rem);
+    margin-top: min(5.5%, 80px);
     color: #444E5E;
     margin-right: 2%;
 }
@@ -55,7 +60,7 @@
 }
 
 .home-icon2{
-    width: 25%;
+    width: 1.3em;
     max-width: 40px;
     margin-right: 2%;
 }
@@ -64,7 +69,7 @@
     display: flex;
     flex-direction: row;
     margin-left: 5%;
-    gap: 60px;
+    gap: clamp(14px, 4vw, 60px);
     font-family: "Roboto", "Inter", Helvetica ;
     height: 70px;
 }
@@ -85,7 +90,7 @@ h2{
 }
 
 hr{
-    width: 95vw;
+    width: 97%;
     border: 0;
     border-top: black solid;
 }
@@ -103,13 +108,11 @@ hr{
     display: flex;
     gap: 20px;
     align-items: center;
-    width: 20%;
+    flex-shrink: 0;
 }
 
 .select-number-entries{
-    height:80%;
-    width: 50%;
-    max-width: 50px;
+    width: 50px;
     font-weight: bold;
     font-size: 1rem;
     padding:5px;
@@ -132,7 +135,7 @@ hr{
 
 input[type="search"]{
     height: 35px;
-    width: 320px;
+    width: min(320px, 100%);
     border-radius: 5px;
     border: 1px #444E5E solid;
 }
@@ -148,6 +151,10 @@ input[type="search"]:focus{
 
 .search-bar{
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
 }
 
 .search-icon{
@@ -170,6 +177,8 @@ table{
     font-size: 1.2rem;
     border-bottom: 1px solid rgba(0, 0, 0, 0.2);
     padding-bottom: 15px;
+    padding-left: 0.6vw;
+    padding-right: 0.6vw;
 }
 
 
@@ -177,7 +186,7 @@ table{
     text-align: center;
     color: #444E5E;
     font-size: 1em;
-    padding: 2.5vh;
+    padding: 2.5vh 1vw;
     border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
 
@@ -188,7 +197,7 @@ table{
     position:absolute;
     bottom:3.3vh;
     right:0;
-    width: 500px;
+    max-width: 90%;
     height: 50px;
     font-size: 32px;
     color: #444E5E;
@@ -196,7 +205,7 @@ table{
 }
 
 .bottom-header img{
-    width: 1.5vw;
+    width: max(1.5vw, 18px);
     margin-top: 5%;
 }
 
@@ -228,3 +237,76 @@ table{
     vertical-align: middle;
 }
 
+.data-table {
+    overflow-x: auto;
+}
+
+.data-table table {
+    table-layout: auto;
+}
+
+@media (max-width: 1100px) {
+    .header {
+        height: auto;
+        padding: 24px 0;
+        align-items: center;
+    }
+
+    .main-title,
+    .homepage {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .main-title {
+        letter-spacing: -0.05em;
+    }
+
+    .homepage h3 {
+        margin: 0;
+    }
+
+    .list-select {
+        height: auto;
+    }
+
+    .list-select h2,
+    .entry-text,
+    .bottom-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .table-header,
+    .table-cell {
+        white-space: nowrap;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .table-header {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .list-select h2 {
+        font-size: 1rem;
+    }
+
+    .entry-search-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .entry-text {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .search-section,
+    input[type="search"] {
+        width: 100%;
+    }
+}
