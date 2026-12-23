@@ -95,7 +95,7 @@ function App() {
   //update user info
   const updateUserInfo = async (role, userId, updatedFields) => {
 
-    console.log("--- 🚀 STARTING UPDATE ---");
+    console.log("--- STARTING UPDATE ---");
     console.log("Target Role:", role);
     console.log("Target ID:", userId);
     console.log("Request Body (Data):", updatedFields);
@@ -110,8 +110,8 @@ function App() {
       if (role === 'applicant') getAllApplicants();
       if (role === 'student' || role === 'coop-student') getAllStudents();
       if (role === 'supervisor') getAllSupervisors();
-      console.log("✅ SERVER SUCCESS:", response.data);
-        console.log("--- 🏁 UPDATE FINISHED ---");
+      console.log("SERVER SUCCESS:", response.data);
+        console.log("--- UPDATE FINISHED ---");
 
       return response.data;
     } catch (error){
