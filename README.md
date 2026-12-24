@@ -134,7 +134,6 @@ When using our website for the first time, there will be no coordinator account 
   "lastName": "Doe",
   "email": "janedoe@torontomu.ca",
   "password": "password1234",
-  "isAdmin": true,
   "role": "coordinator",
   "__v": 0
 }

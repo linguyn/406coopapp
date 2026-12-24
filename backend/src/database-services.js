@@ -7,8 +7,7 @@ import Student from "./models/Student.js";
  */
 
 export async function getGlobalStats() {
-    const [totalStudents, totalActive, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced] = await Promise.all([
-        Student.countDocuments(),
+    const [totalStudents, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced] = await Promise.all([
         Student.countDocuments({ isApplicant: false }),
         Student.countDocuments({ isApplicant: true, status: "applied" }),
         Student.countDocuments({ isApplicant: false, status: { $in: ["accepted", "searching"] } }),
@@ -20,7 +19,6 @@ export async function getGlobalStats() {
         newPostings: 0,     // job postings are not implemented yet
         openPostings: 0,
         totalStudents,
-        totalActive,
         totalPendingApproval,
         totalSeeking,
         totalInterviewing,

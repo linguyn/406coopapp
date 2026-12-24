@@ -5,8 +5,7 @@ export const USER_DETAILS = {
     roles : {
         student : "student",
         supervisor : "supervisor",
-        coordinator : "coordinator",
-        admin : "admin"
+        coordinator : "coordinator"
     },
     studentStatuses : ["applied", "accepted", "rejected", "searching", "interviewing", "placed"],
     supervisorStatuses : ["active", "inactive"],

@@ -117,7 +117,6 @@ class SupervisorLoginResponse extends UserLoginResponse {
 
 class CoordinatorLoginResponse extends UserLoginResponse {
     #totalStudents;
-    #totalActive;
     #totalPendingApproval;
     #totalSeeking;
     #totalInterviewing;
@@ -126,10 +125,9 @@ class CoordinatorLoginResponse extends UserLoginResponse {
     constructor(userData, stats) {
         super(userData, stats);
 
-        const {totalStudents, totalActive, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced } = stats;
+        const {totalStudents, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced } = stats;
 
         this.#totalStudents = totalStudents;
-        this.#totalActive = totalActive;
         this.#totalPendingApproval = totalPendingApproval;
         this.#totalSeeking = totalSeeking;
         this.#totalInterviewing = totalInterviewing;
@@ -140,7 +138,6 @@ class CoordinatorLoginResponse extends UserLoginResponse {
         return {
             ...super.toJSON(),
             totalStudents : this.#totalStudents,
-            totalActive : this.#totalActive,
             totalPendingApproval : this.#totalPendingApproval,
             totalSeeking : this.#totalSeeking,
             totalInterviewing : this.#totalInterviewing,

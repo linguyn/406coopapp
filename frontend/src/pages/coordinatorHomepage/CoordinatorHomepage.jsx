@@ -22,7 +22,6 @@ function CoordinatorHomepage() {
     const isSidebarVisible = isPinned;
 
     const totalStudents = userData?.totalStudents || 0;
-    const totalActive = userData?.totalActive || 0;
     const totalPendingApproval = userData?.totalPendingApproval || 0;
     const totalSeeking = userData?.totalSeeking || 0;
     const totalInterviewing = userData?.totalInterviewing || 0;
@@ -248,8 +247,8 @@ function CoordinatorHomepage() {
                             <strong>{totalStudents}</strong>
                         </div>
                         <div className='student-panel'>
-                            <h3>Active Students</h3>
-                            <strong>{totalActive}</strong>
+                            <h3>Interviewing</h3>
+                            <strong>{totalInterviewing}</strong>
                         </div>
                         <div className='student-panel'>
                             <h3>Pending Approvals</h3>
@@ -266,7 +265,6 @@ function CoordinatorHomepage() {
 
                         <dl>
                             <div><dt>Total students</dt><dd>{totalStudents}</dd></div>
-                            <div><dt>Active students</dt><dd>{totalActive}</dd></div>
                             <div><dt>Pending approvals</dt><dd>{totalPendingApproval}</dd></div>
                             <div><dt>Seeking</dt><dd>{totalSeeking}</dd></div>
                             <div><dt>Interviewing</dt><dd>{totalInterviewing}</dd></div>

@@ -6,7 +6,6 @@ const coorSchema = new mongoose.Schema ({
     lastName:{type: String, required: true, trim: true,},
     email:{type: String, required: true, unique: true, lowercase: true, },
     password:{type: String, required: true,},
-    isAdmin:{type: Boolean, default: true, },
     role:{type: String, required: true, lowercase: true,},
     dateCreated: { type: Date, default: Date.now },
 
@@ -51,10 +50,9 @@ export default Coordinator;
  *         message: { type: string, example: Coordinator successfully registered }
  *     CoordinatorStats:
  *       type: object
- *       required: [totalStudents, totalActive, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced]
+ *       required: [totalStudents, totalPendingApproval, totalSeeking, totalInterviewing, totalPlaced]
  *       properties:
  *         totalStudents: { type: number, example: 6767 }
- *         totalActive: { type: number, example: 676767 }
  *         totalPendingApproval: { type: number, example: 676767 }
  *         totalSeeking: { type: number, example: 676767 }
  *         totalInterviewing: { type: number, example: 676767 }
@@ -83,9 +81,9 @@ export default Coordinator;
  *     CoordinatorRegisterResEx:
  *       value: { message: Coordinator successfully registered }
  *     CoordinatorResEx:
- *       value: { role: student, email: jinwoo@thegreatest.com, firstName: Jin-Woo, lastName: Sung, fullName: Jin-Woo Sung, dateCreated : "DNE", id : "238945789237457817", totalStudents: 67676, totalActive: 67676, totalPendingApproval: 67676, totalSeeking: 67676, totalInterviewing: 67676, totalPlaced: 67 }
+ *       value: { role: student, email: jinwoo@thegreatest.com, firstName: Jin-Woo, lastName: Sung, fullName: Jin-Woo Sung, dateCreated : "DNE", id : "238945789237457817", totalStudents: 67676, totalPendingApproval: 67676, totalSeeking: 67676, totalInterviewing: 67676, totalPlaced: 67 }
  *     CoordinatorLoginResEx:
- *       value: { accessToken: AKDJSNAKSJFBkjbskdjBFK, user: { role: student, email: jinwoo@thegreatest.com, firstName: Jin-Woo, lastName: Sung, fullName: Jin-Woo Sung, dateCreated : "DNE", id : "238945789237457817", totalStudents: 67676, totalActive: 67676, totalPendingApproval: 67676, totalSeeking: 67676, totalInterviewing: 67676, totalPlaced: 67 } }
+ *       value: { accessToken: AKDJSNAKSJFBkjbskdjBFK, user: { role: student, email: jinwoo@thegreatest.com, firstName: Jin-Woo, lastName: Sung, fullName: Jin-Woo Sung, dateCreated : "DNE", id : "238945789237457817", totalStudents: 67676, totalPendingApproval: 67676, totalSeeking: 67676, totalInterviewing: 67676, totalPlaced: 67 } }
  *     CoordinatorSelfUpdateReqEx:
  *       value: { firstName: "Jin-Woo", lastName: "Sung", email: "jinwoo@thegreatest.com", password: "password1234"}
  *     CoordinatorOnStudentUpdateReqEx:

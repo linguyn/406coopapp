@@ -29,7 +29,7 @@ export async function validateLogin(req, res, next) {
 export async function  validatePermissions(req, res, next) {
     const user = req.user;
     try {
-        if (user.role === USER_DETAILS.roles.coordinator || user.role === USER_DETAILS.roles.admin) { next(); }
+        if (user.role === USER_DETAILS.roles.coordinator) { next(); }
         else { throw new HTTPError("Invalid user permissions.", 403); }
     } catch(error) {
         next(error);
@@ -59,13 +59,11 @@ const allowedUpdates = {
     student: studentFields,
     supervisor: supervisorFields,
     coordinator: [...baseFields],
-    coordinatorOther: [...studentFields, ...supervisorFields, "isApplicant", "status", "support"],
-    admin: [...baseFields],
-    adminOther: [...studentFields, ...supervisorFields, "isApplicant", "status", "support"]
+    coordinatorOther: [...studentFields, ...supervisorFields, "isApplicant", "status", "support"]
 }
 
 export function isValidCaller(caller, targetId) {
-    if (caller.role === USER_DETAILS.roles.coordinator || caller.role === USER_DETAILS.roles.admin) { return true; }
+    if (caller.role === USER_DETAILS.roles.coordinator) { return true; }
     return caller.userId === targetId;
 }
 
@@ -84,8 +82,6 @@ export function validateUserUpdate(req, res, next) {
         if (callingUserRole !== role) {
             if (callingUserRole === "coordinator") {
                 roleScope = "coordinatorOther";
-            } else if (callingUserRole === "admin") {
-                roleScope = "adminOther";
             }
         }
 
