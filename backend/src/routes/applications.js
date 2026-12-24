@@ -63,14 +63,13 @@ applicationsRouter.post('/submit', authenticateToken, async(req, res, next) => {
         if (req.user.role !== "student") { throw new HTTPError("Only students can submit applications", 403); }
         const studentUser = await Student.findById(req.user.userId);
         if (!studentUser) { throw new HTTPError("Student not found", 404); }
+        if (!studentUser.isApplicant) { throw new HTTPError("You are already in the co-op program", 403); }
 
         const newApplication = new Application({ ...req.body, assignedStudent: studentUser._id });
         await newApplication.save();
 
-        if (studentUser.isApplicant) {
-            studentUser.status = "applied"; 
-            await studentUser.save(); 
-        }
+        studentUser.status = "applied"; 
+        await studentUser.save(); 
 
         return res.status(201).json({ 
             message: "Application submitted successfully", 
@@ -120,6 +119,11 @@ applicationsRouter.patch('/update/:id', authenticateToken, async (req, res, next
         const application = await Application.findById(req.params.id);
         if (!application) { throw new HTTPError("Application not found", 404); }
         if (!isValidCaller(req.user, String(application.assignedStudent))) { throw new HTTPError("Missing permissions to update this application", 403); }
+
+        if (req.user.role === "student") {
+            const studentUser = await Student.findById(req.user.userId);
+            if (!studentUser?.isApplicant) { throw new HTTPError("You are already in the co-op program", 403); }
+        }
 
         // the owner can't be changed through an update
         const updateData = { ...req.body, assignedStudent: application.assignedStudent };

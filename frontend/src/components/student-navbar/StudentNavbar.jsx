@@ -18,16 +18,17 @@ function StudentNavbar({ active }) {
     const navigate = useNavigate();
 
     const status = userData?.status;
+    const isAccepted = userData?.isApplicant === false;
     const statusPage = status
         ? STATUS_PAGES[status] || '/applicant/application-status/accepted'
         : '/student/apply';
 
     const links = [
         { label: 'Homepage', path: '/student' },
-        { label: 'Apply to Co-op', path: '/student/apply' },
+        { label: 'Apply to Co-op', path: '/student/apply', hidden: isAccepted },
         { label: 'Co-op Reflection', path: '/student/reflection' },
         { label: 'Status', path: statusPage }
-    ];
+    ].filter((link) => !link.hidden);
 
     const handleLogOut = async () => {
         try {

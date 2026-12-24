@@ -55,6 +55,7 @@ function StudentHomepage() {
     const coordinators = userData?.support?.coordinators;
     const facultyAdvisor = userData?.support?.facultyAdvisor;
     const status = userData?.status;
+    const isAccepted = userData?.isApplicant === false; 
 
     const stepsDone = STEPS_DONE[status] || 0;
     const message = MESSAGES[status] || NO_STATUS_MESSAGE;
@@ -154,7 +155,9 @@ function StudentHomepage() {
                     </button>
 
                     <button name='student-homepage' onClick={handleClick}>Homepage</button>
-                    <button name='student-apply' onClick={handleClick}>Apply to Co-op</button>
+                    {!isAccepted && 
+                        (<button name='student-apply' onClick={handleClick}>Apply to Co-op</button>)
+                    }
                     <button name='student-reflection' onClick={handleClick}>Co-op Reflection</button>
                     <button name='student-status' onClick={handleClick}>Status</button>
                     <button name='student-logout' onClick={handleClick}>Log out</button>
@@ -162,7 +165,9 @@ function StudentHomepage() {
 
                 <div className={`student-sidebar ${isSidebarVisible ? 'open' : ''}`}>
                     <button name='student-homepage-sidebar' onClick={handleClick}>Homepage</button>
-                    <button name='student-apply-sidebar' onClick={handleClick}>Apply to Co-op</button>
+                    {!isAccepted && 
+                        <button name='student-apply-sidebar' onClick={handleClick}>Apply to Co-op</button>
+                    }
                     <button name='student-reflection-sidebar' onClick={handleClick}>Co-op Reflection</button>
                     <button name='student-status-sidebar' onClick={handleClick}>Status</button>
                     <button name='student-logout-sidebar' onClick={handleClick}>Logout</button>

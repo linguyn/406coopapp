@@ -1,7 +1,7 @@
 import './StudentForm.css';
 import './CoopApplication.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import StudentNavbar from '../../components/student-navbar/StudentNavbar';
 import { applicationSubmit, updateApplication, getID } from '../../services/formServices';
 import { useAuth } from '../../context/authContext';
@@ -67,9 +67,7 @@ function CoopApplication() {
                 await updateApplication(id, application);
             } else {
                 await applicationSubmit(application);
-                if (userData.isApplicant) {
-                    setUserData({ ...userData, status: 'applied' });
-                }
+                setUserData({ ...userData, status: 'applied' });
             }
 
             navigate('/applicant/thank-you-page');
@@ -79,6 +77,8 @@ function CoopApplication() {
             setPageError(msg);
         }
     };
+
+    if (userData?.isApplicant === false) return <Navigate to='/student' replace/>;
 
     return (
         <div className='student-homepage-container student-form-page'>
