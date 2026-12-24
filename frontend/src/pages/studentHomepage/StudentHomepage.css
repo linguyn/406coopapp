@@ -54,15 +54,15 @@ html, body {
 }
 
 .student-navbar-layout button:hover,
-.student-navbar-layout button[name="student-homepage"] {
+.student-navbar-layout button[name$="-homepage"] {
     color: #F2B632;
 }
 
-.student-navbar-layout button[name="student-homepage"] {
+.student-navbar-layout button[name$="-homepage"] {
     font-weight: 700;
 }
 
-.student-navbar-layout button[name="student-burger"] {
+.student-navbar-layout button[name$="-burger"] {
     margin-right: auto;
     padding: 8px 10px;
     margin-left: -10px;
@@ -83,7 +83,7 @@ html, body {
     color: #F2B632;
 }
 
-.on-dashboard .student-navbar-layout button[name="student-homepage"] {
+.on-dashboard .student-navbar-layout button[name$="-homepage"] {
     border-bottom-color: #F2B632;
 }
 
@@ -492,7 +492,7 @@ html, body {
         --bar-height: 60px;
     }
 
-    .student-navbar-layout button:not([name="student-burger"]) {
+    .student-navbar-layout button:not([name$="-burger"]) {
         display: none;
     }
 
