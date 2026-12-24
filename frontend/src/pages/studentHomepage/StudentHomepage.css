@@ -55,7 +55,7 @@ html, body {
 
 .student-navbar-layout button:hover,
 .student-navbar-layout button[name="student-homepage"] {
-    color: #0C49A6;
+    color: #F2B632;
 }
 
 .student-navbar-layout button[name="student-homepage"] {
@@ -101,6 +101,9 @@ html, body {
     overflow-y: auto;
     background-color: #0C49A6;
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
 }
 
 .student-sidebar button {
@@ -117,7 +120,12 @@ html, body {
     transition: background-color 0.3s;
 }
 
-.student-sidebar button:hover {
+.student-sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.student-sidebar button:hover  {
     background-color: #0a3776;
 }
 

@@ -44,10 +44,10 @@ function StudentHomepage() {
     //homepage student info
     const activity = userData?.termActivity;
     const applications = activity?.applications || 0;
-    const applied = activity?.applied || 0;
+    const applied = applications
     const shortlisted = activity?.shortlisted || 0;
     const interviewed = activity?.interviewed || 0;
-    const interviews = activity?.interviews || 0;
+    const interviews = interviewed;
     const workTerms = activity?.workTerms || 0;
     const startTerm = activity?.startTerm;
     const newPostings = userData?.newPostings || 0;
@@ -160,15 +160,13 @@ function StudentHomepage() {
                     <button name='student-logout' onClick={handleClick}>Log out</button>
                 </div>
 
-                {isSidebarVisible && (
-                    <div className='student-sidebar'>
-                        <button name='student-homepage-sidebar' onClick={handleClick}>Homepage</button>
-                        <button name='student-apply-sidebar' onClick={handleClick}>Apply to Co-op</button>
-                        <button name='student-reflection-sidebar' onClick={handleClick}>Co-op Reflection</button>
-                        <button name='student-status-sidebar' onClick={handleClick}>Status</button>
-                        <button name='student-logout-sidebar' onClick={handleClick}>Logout</button>
-                    </div>
-                )}
+                <div className={`student-sidebar ${isSidebarVisible ? 'open' : ''}`}>
+                    <button name='student-homepage-sidebar' onClick={handleClick}>Homepage</button>
+                    <button name='student-apply-sidebar' onClick={handleClick}>Apply to Co-op</button>
+                    <button name='student-reflection-sidebar' onClick={handleClick}>Co-op Reflection</button>
+                    <button name='student-status-sidebar' onClick={handleClick}>Status</button>
+                    <button name='student-logout-sidebar' onClick={handleClick}>Logout</button>
+                </div>
             </div>
 
             <section className='student-welcome'>
