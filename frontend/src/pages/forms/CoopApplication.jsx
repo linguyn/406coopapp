@@ -30,10 +30,15 @@ function CoopApplication() {
     const [eligibility, setEligibility] = useState(null);
     const [reason, setReason] = useState('');
     const [portfolioLink, setPortfolioLink] = useState('');
+    const [file, setFile] = useState(null);
     const [pageError, setPageError] = useState('');
 
     const wordCount = reason.trim() ? reason.trim().split(/\s+/).length : 0;
     const isTooLong = wordCount > MAX_WORDS;
+
+    const handleFileChange = (e) => {
+        setFile(e.target.files[0] || null);
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -138,6 +143,15 @@ function CoopApplication() {
                             <input type='text' value={portfolioLink} onChange={(e) => setPortfolioLink(e.target.value)} placeholder='https://github.com/username'/>
                         </label>
                     </div>
+
+                    <label className='form-field'>
+                        Resume
+                        <span className='application-file'>
+                            <input type='file' accept='.pdf,.doc,.docx' onChange={handleFileChange} required/>
+                            <span className='application-file-button'>Choose file</span>
+                            <span className='application-file-name'>{file ? file.name : 'PDF, DOC or DOCX'}</span>
+                        </span>
+                    </label>
 
                     <div className='form-actions'>
                         {pageError && <p className='form-error' role='alert'>{pageError}</p>}
