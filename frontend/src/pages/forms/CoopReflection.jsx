@@ -1,208 +1,151 @@
 import './CoopReflection.css';
-import AuthLayout from '../../components/auth-layout/AuthLayout';
-import { reflectionSubmit, updateReflection, getID } from '../../services/formServices';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import StudentNavbar from '../../components/student-navbar/StudentNavbar';
+import { reflectionSubmit, updateReflection, getID } from '../../services/formServices';
 import { useAuth } from '../../context/authContext';
 
+const RATINGS = ['1', '2', '3', '4', '5'];
 
 function CoopReflection() {
     const { userData } = useAuth();
+    const navigate = useNavigate();
     const [company, setCompany] = useState('');
     const [supervisor, setSupervisor] = useState('');
     const [jobTitle, setJobTitle] = useState('');
     const [termDuration, setTermDuration] = useState('');
+    const [schoolEmail, setSchoolEmail] = useState(userData?.email || '');
     const [skills, setSkills] = useState('');
     const [challenges, setChallenges] = useState('');
-    const [supported, setSupported] = useState('');
+    const [rating, setRating] = useState('');
+    const [explanation, setExplanation] = useState('');
     const [pageError, setPageError] = useState('');
-    const [schoolEmail, setSchoolEmail] = useState('');
-    const navigate = useNavigate();
-
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setPageError('');
 
+        const reflection = {
+            company,
+            supervisor,
+            jobTitle,
+            termDuration,
+            skills,
+            challenges,
+            supported: `${rating}/5 - ${explanation}`,
+            schoolEmail
+        };
 
         try {
             const res = await getID(userData.email);
-            const data = res.data
+            const id = res.data?.reflections?.[0]?._id;
 
-            const id = data?.reflections?.[0]?._id;
-
-            let response;
-
-            if (!data?.reflections?.length) {
-                response = await reflectionSubmit({
-                    company: company,
-                    supervisor: supervisor,
-                    jobTitle: jobTitle,
-                    termDuration: termDuration,
-                    skills: skills,
-                    challenges: challenges,
-                    supported: supported,
-                    schoolEmail: schoolEmail
-                });
+            if (id) {
+                await updateReflection(id, reflection);
             } else {
-                response = await updateReflection(id, {
-                    company: company,
-                    supervisor: supervisor,
-                    jobTitle: jobTitle,
-                    termDuration: termDuration,
-                    skills: skills,
-                    challenges: challenges,
-                    supported: supported,
-                    schoolEmail: schoolEmail
-                });
+                await reflectionSubmit(reflection);
             }
 
-
-            if (response?.status === 201 || response?.status === 200) {
-                if (response.status === 201) {
-                    console.log("Reflection submitted successfully: ", response.data);
-                    navigate('/student');
-                }
-
-                if (response.status === 200) {
-                    console.log("Reflection updated successfully: ", response.data);
-                    navigate('/student');
-                }
-            }
+            navigate('/student');
         } catch (error) {
-            const msg = error.response?.data.message || error.message || "Something went wrong";
+            const msg = error.response?.data?.message || error.message || 'Something went wrong';
             console.error(msg);
             setPageError(msg);
         }
-    }
-
-
-    const handleFileChange = (e) => {
-        if (e.target.files && e.target.files.length > 0) {
-            setFile(e.target.files[0]);
-            console.log('Selected file:', e.target.files[0]);
-        }
     };
 
-
     return (
-        <AuthLayout 
-            title='CO-OP REFLECTION'
-            description='"Reflect on your co-op experience and the skills you have developed. This reflection will help you articulate your growth and achievements during your co-op term."'
-            rightPanel={
-                <form id='reflection-container' onSubmit={handleSubmit}>
-                    
-                    <div id='reflect-field-1'>
-                        <div className='reflect-input-field-1'>
-                            <label>Employer/Company Name</label>
-                            <input type="text"
-                                value={company}
-                                onChange={(e) => setCompany(e.target.value)}
-                                required
-                                placeholder='Employer/Company Name (e.g. Google)'>
-                            </input>
-                        </div>
+        <div className='student-homepage-container reflection-page'>
+            <StudentNavbar active='Co-op Reflection'/>
 
-                        <div className='reflect-input-field-2'>
-                            <label>Supervisor Name</label>
-                            <input type="text"
-                                value={supervisor}
-                                onChange={(e) => setSupervisor(e.target.value)}
-                                required
-                                placeholder='Supervisor Name (e.g. Jane Doe)'></input>
-                        </div>
-                    </div>
+            <header className='reflection-header'>
+                <h1>Co-op Reflection</h1>
+                <p>Look back on your work term and what you learned.</p>
+            </header>
 
+            <form className='reflection-form' onSubmit={handleSubmit}>
+                <section className='reflection-card'>
+                    <h2>Your work term</h2>
 
-                    <div id='reflect-field-2'>
-                        <div className='reflect-input-field-1'>
-                            <label>Job Title</label>
-                            <input type="text"
-                                value={jobTitle}
-                                onChange={(e) => setJobTitle(e.target.value)}
-                                required
-                                placeholder='Job Title (e.g. Software Engineer)'>
-                            </input>
-                        </div>
+                    <label className='reflection-field'>
+                        Employer/Company Name
+                        <input type='text' value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Google' required/>
+                    </label>
 
+                    <label className='reflection-field'>
+                        Supervisor Name
+                        <input type='text' value={supervisor} onChange={(e) => setSupervisor(e.target.value)} placeholder='Jane Doe' required/>
+                    </label>
 
-                        <div className='reflect-input-field-2'>
-                            <label>Work Term Duration</label>
-                            <input type="text"
-                                value={termDuration}
-                                onChange={(e) => setTermDuration(e.target.value)}
-                                required
-                                placeholder='e.g. 4 months'></input>
-                        </div>
-                    </div>
+                    <label className='reflection-field'>
+                        Job Title
+                        <input type='text' value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} placeholder='Software Engineer' required/>
+                    </label>
 
+                    <label className='reflection-field'>
+                        Work Term Duration
+                        <input type='text' value={termDuration} onChange={(e) => setTermDuration(e.target.value)} placeholder='4 months' required/>
+                    </label>
 
-                    <div id='reflect-field-7'>
-                        <div className='reflect-input-field-1'>
-                            <label>Student Email</label>
-                            <input type='text'
-                                value={schoolEmail}
-                                onChange={(e) => setSchoolEmail(e.target.value)}
-                                placeholder='123@example.com'
-                                required
-                            />
-                        </div>
-                    </div>
+                    <label className='reflection-field'>
+                        Student Email
+                        <input type='email' value={schoolEmail} onChange={(e) => setSchoolEmail(e.target.value)} placeholder='john.smith@example.com' required/>
+                    </label>
+                </section>
 
+                <section className='reflection-card reflection-answers'>
+                    <h2>Your reflection</h2>
 
-                    <div id='reflect-field-3'>
-                        <div className='reflect-input-field-1'>
-                            <label>What is a technical skill you’ve learned and how have you implemented it in your role?</label>
-                            <input type='text'
-                                value={skills}
-                                onChange={(e) => setSkills(e.target.value)}
-                                placeholder='Your response...'
-                                required
-                            />
-                        </div>
-                    </div>
+                    <label className='reflection-field reflection-grow'>
+                        What is a technical skill you’ve learned and how have you implemented it in your role?
+                        <textarea value={skills} onChange={(e) => setSkills(e.target.value)} placeholder='Your response...' required/>
+                    </label>
 
-                    <div id='reflect-field-4'>
-                        <div className='reflect-input-field-1'>
-                            <label>Describe a challenge you encountered and how you resolved it on your work term.</label>
-                            <input type='text'
-                                value={challenges}
-                                onChange={(e) => setChallenges(e.target.value)}
-                                placeholder='Your response...'
-                                required
-                            />
-                        </div>
-                    </div>
+                    <label className='reflection-field reflection-grow'>
+                        Describe a challenge you encountered and how you resolved it on your work term.
+                        <textarea value={challenges} onChange={(e) => setChallenges(e.target.value)} placeholder='Your response...' required/>
+                    </label>
 
-                    <div id='reflect-field-5'>
-                        <div className='reflect-input-field-1'>
-                            <label>On a scale of 1-5, how well supported did you feel about your supervisor? Explain why.</label>
-                            <input type='text'
-                                value={supported}
-                                onChange={(e) => setSupported(e.target.value)}
-                                placeholder='Your response...'
-                                required
-                            />
-                        </div>
-                    </div>
+                    <div className='reflection-support'>
+                        <fieldset className='reflection-rating'>
+                            <legend>How well supported did you feel by your supervisor?</legend>
 
-                    <div id='reflect-field-6'>
-                        {pageError && (
-                            <div className='register-error'>
-                                <p className='reflect-error'>{pageError}</p>
+                            <div className='reflection-rating-options'>
+                                {RATINGS.map((value) => (
+                                    <label key={value}>
+                                        <input
+                                            type='radio'
+                                            name='rating'
+                                            value={value}
+                                            checked={rating === value}
+                                            onChange={(e) => setRating(e.target.value)}
+                                            required
+                                        />
+                                        <span>{value}</span>
+                                    </label>
+                                ))}
                             </div>
-                        )}
-                        <button className='blue-button'>Submit</button>
+
+                            <div className='reflection-rating-ends'>
+                                <span>Not supported</span>
+                                <span>Very well supported</span>
+                            </div>
+                        </fieldset>
+
+                        <label className='reflection-field'>
+                            Explain why
+                            <textarea value={explanation} onChange={(e) => setExplanation(e.target.value)} placeholder='Your response...' required/>
+                        </label>
                     </div>
 
-
-
-                </form>
-            }
-
-
-        />
-
+                    <div className='reflection-actions'>
+                        {pageError && <p className='reflection-error' role='alert'>{pageError}</p>}
+                        <button type='submit'>Submit reflection</button>
+                    </div>
+                </section>
+            </form>
+        </div>
     );
-};
+}
 
 export default CoopReflection;
