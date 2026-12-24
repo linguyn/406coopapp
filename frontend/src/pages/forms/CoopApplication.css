@@ -1,216 +1,125 @@
-
-body {
-  background-color: #ffffff;
-  margin: 0;
-  font-family: "Roboto", "Inter", Helvetica;
-  font-size: 1rem;
-  font-weight: normal;
+.application-layout {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 12fr) minmax(0, 5fr);
+    gap: clamp(14px, 1.9vw, 44px);
+    padding: clamp(16px, 3.9vh, 52px) var(--side);
 }
 
-#application-container { 
-    box-sizing: border-box;
+.application-layout h1 {
+    font-size: clamp(1.7rem, 2.4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.application-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2vh, 28px) clamp(14px, 1.3vw, 28px);
+}
+
+.application-row-last {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: end;
+}
+
+.application-reason {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    width: 100%;
-    padding: 16px 0;
-    gap: clamp(10px, calc(6vh - 23px), 80px);
-
-    border: 1px solid black;
-
 }
 
-#application-container label {
-    font-size: 0.95em;
-    font-family: "Inter", "Roboto", "Helvetica";
-    color: #333333;
-}
-
-
-#application-container input[type="text"],
-#application-container input[type="email"] {
-    box-sizing: border-box;
-    width: 100%;
-    height: clamp(32px, 6vh, 80px);
-    font-size: 0.95em;
-    font-family: "Inter", "Roboto", "Helvetica";
-    padding-left: 10px;
-    background-color: rgb(213, 213, 213);
-    border: none;
-    border-radius: 4px; 
-    transition: background 0.3s;
-}
-
-#application-container input[type="text"]:hover,
-#application-container input[type="email"]:hover {
-    background-color: rgb(196, 196, 196);
-}
-
-
-.file-button-container {
-    box-sizing: border-box;
-    height: clamp(32px, 6vh, 80px);
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;   
-    gap: 5%;
-
-}
-
-.custom-file-button {
-    width: 100%;
-}
-
-
-::file-selector-button {
-    border-radius: 10px;
-    border: 1px solid black;
-    padding: 5px 10px;
-    border-radius: 5px;
-    background-color: #f1eab6;
-    transition: background 0.3s;
-}
-
-::file-selector-button:hover {
-    background-color: #cdc9ae;
-}
-
-
-.custom-file-button:hover {
-    background-color: #ffffff;
-}
-
-.file-name {
-    box-sizing: border-box;
-    flex: 1;
-    font-size: clamp(0.1rem, 0.8vw, 1rem);
-    font-family: "Inter", "Roboto", "Helvetica";
-    color: #333333;
-    text-align: center;
-    font-style: italic;
-
-}
-
-#apply-field-1,
-#apply-field-2,
-#apply-field-3,
-#apply-field-4,
-#apply-field-5 {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: 80%;
-    gap: 5%;
-    
-}   
-   
-
-.apply-input-field-1, .apply-input-field-2 { 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    
-    width: 100%;
-    min-width: 0;
-    flex: 1;
-    gap: 5px;
-
-}
-
-
-
-#apply-field-6 {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; 
-    width: 80%;
-    height: auto;       
-    min-height: 60px;  
-    gap: 10px;          
+.application-reason p {
     margin-top: 6px;
- 
+    text-align: right;
+    color: #5B6678;
+    font-size: clamp(0.8rem, 0.9vw, 1.1rem);
 }
 
-.apply-error {
+.application-reason p.too-long {
+    color: #C22F2F;
+    font-weight: 700;
+}
+
+.application-steps {
+    box-sizing: border-box;
+    padding: clamp(20px, 4.4vh, 56px) clamp(18px, 2.4vw, 52px);
+    border-radius: 14px;
+    background-color: #0C49A6;
+    color: white;
+}
+
+.application-steps h2 {
+    margin-bottom: clamp(18px, 3.7vh, 44px);
+    font-size: clamp(1.25rem, 1.65vw, 2.2rem);
+    font-weight: 700;
+}
+
+.application-steps ol {
     margin: 0;
     padding: 0;
-    color: red;
-    font-size: 0.85rem; 
-    font-family: sans-serif;
-    text-align: center;
-    width: 100%;
-
-
+    list-style: none;
 }
 
-.blue-button {
-    width: 100%;
-    height: 45px;       
-    background-color: #0C49A6;
-    border: none;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    color: #FFFFFF;
-    cursor: pointer;
-    transition: background 0.3s;
+.application-steps li {
+    position: relative;
+    display: flex;
+    gap: clamp(12px, 1.25vw, 26px);
+    padding-bottom: clamp(24px, 6vh, 76px);
 }
 
-.blue-button:hover {
-    background-color: #093a85;
+.application-steps li:last-child {
+    padding-bottom: 0;
 }
 
-@media (max-width: 1100px) {
-    #apply-field-1,
-    #apply-field-2,
-    #apply-field-3,
-    #apply-field-4,
-    #apply-field-5,
-    #apply-field-6 {
-        width: 88%;
-    }
+.application-steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    bottom: 0;
+    left: 17px;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
 
-    #apply-field-1,
-    #apply-field-2,
-    #apply-field-3,
-    #apply-field-4,
-    #apply-field-5 {
-        align-items: flex-end;
-    }
+.application-step-number {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    font-weight: 700;
+}
 
-    #application-container input[type="text"],
-    #application-container input[type="email"],
-    #application-container label {
-        font-size: 0.8rem;
-    }
+.application-steps li:first-child .application-step-number {
+    border-color: #F2B632;
+    background-color: #F2B632;
+    color: #1F2A3A;
+}
 
-    #application-container input[type="text"],
-    #application-container input[type="email"] {
-        text-overflow: ellipsis;
+.application-steps h3 {
+    margin-bottom: 4px;
+    font-size: clamp(1rem, 1.2vw, 1.55rem);
+    font-weight: 700;
+}
+
+.application-steps li p {
+    color: #E8EEF8;
+    font-size: clamp(0.9rem, 1.05vw, 1.35rem);
+}
+
+@media (max-width: 800px) {
+    .application-layout {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    #apply-field-1,
-    #apply-field-2,
-    #apply-field-3,
-    #apply-field-4,
-    #apply-field-5 {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-    }
-
-    #application-container {
-        gap: 16px;
-        padding: 24px 0;
-    }
-
-    #application-container input[type="text"],
-    #application-container input[type="email"],
-    #application-container label {
-        font-size: 0.95rem;
+    .application-row {
+        grid-template-columns: 1fr;
     }
 }

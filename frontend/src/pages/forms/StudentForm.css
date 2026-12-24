@@ -1,0 +1,188 @@
+.student-form-page {
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F8FC;
+}
+
+.student-form-page .student-navbar-layout button[name="student-burger"]:hover {
+    color: #0C49A6;
+}
+
+.form-card {
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2vh, 28px);
+    padding: clamp(18px, 3vh, 40px) clamp(16px, 2.1vw, 48px);
+    border: 1px solid #DFE5EE;
+    border-radius: 14px;
+    background-color: white;
+}
+
+.form-card h2 {
+    font-size: clamp(1.15rem, 1.45vw, 2rem);
+    font-weight: 700;
+}
+
+.form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-field,
+.form-choice legend {
+    color: #33404F;
+    font-size: clamp(0.875rem, 1.05vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.form-grow {
+    flex: 1;
+}
+
+.form-field input,
+.form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1.5px solid #C7D1E0;
+    border-radius: 10px;
+    background-color: white;
+    color: #1F2A3A;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.form-field input {
+    height: clamp(38px, 5.1vh, 64px);
+    padding: 0 14px;
+}
+
+.form-field textarea {
+    flex: 1;
+    min-height: 84px;
+    padding: 11px 14px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.form-field :is(input, textarea)::placeholder {
+    color: #7A8699;
+}
+
+.form-field :is(input, textarea):focus::placeholder {
+    color: transparent;
+}
+
+.form-field :is(input, textarea):focus {
+    outline: none;
+    border-color: #0C49A6;
+}
+
+.form-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.form-choice legend {
+    padding: 0;
+    margin-bottom: 7px;
+}
+
+.form-options {
+    display: flex;
+    gap: clamp(6px, 0.7vw, 14px);
+}
+
+.form-options label {
+    position: relative;
+    flex: 1;
+    cursor: pointer;
+}
+
+.form-options input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.form-options span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: clamp(38px, 5.1vh, 64px);
+    border: 1.5px solid #C7D1E0;
+    border-radius: 10px;
+    color: #444E5E;
+    font-weight: 700;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.form-options input:hover + span {
+    border-color: #0C49A6;
+}
+
+.form-options input:checked + span {
+    border-color: #0C49A6;
+    background-color: #0C49A6;
+    color: white;
+}
+
+.form-options input:focus-visible + span {
+    outline: 2px solid #F2B632;
+    outline-offset: 2px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.form-error {
+    color: #C22F2F;
+    font-size: 0.95rem;
+}
+
+.form-actions button {
+    flex-shrink: 0;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    background-color: #0C49A6;
+    color: white;
+    font-family: inherit;
+    font-size: clamp(0.95rem, 1.1vw, 1.4rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-actions button:hover {
+    background-color: #173561;
+}
+
+@media (max-width: 800px) {
+    .form-field textarea {
+        min-height: 110px;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+}

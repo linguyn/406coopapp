@@ -1,3 +1,4 @@
+import './StudentForm.css';
 import './CoopReflection.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -55,7 +56,7 @@ function CoopReflection() {
     };
 
     return (
-        <div className='student-homepage-container reflection-page'>
+        <div className='student-homepage-container student-form-page'>
             <StudentNavbar active='Co-op Reflection'/>
 
             <header className='reflection-header'>
@@ -64,53 +65,53 @@ function CoopReflection() {
             </header>
 
             <form className='reflection-form' onSubmit={handleSubmit}>
-                <section className='reflection-card'>
+                <section className='form-card'>
                     <h2>Your work term</h2>
 
-                    <label className='reflection-field'>
+                    <label className='form-field'>
                         Employer/Company Name
                         <input type='text' value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Google' required/>
                     </label>
 
-                    <label className='reflection-field'>
+                    <label className='form-field'>
                         Supervisor Name
                         <input type='text' value={supervisor} onChange={(e) => setSupervisor(e.target.value)} placeholder='Jane Doe' required/>
                     </label>
 
-                    <label className='reflection-field'>
+                    <label className='form-field'>
                         Job Title
                         <input type='text' value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} placeholder='Software Engineer' required/>
                     </label>
 
-                    <label className='reflection-field'>
+                    <label className='form-field'>
                         Work Term Duration
                         <input type='text' value={termDuration} onChange={(e) => setTermDuration(e.target.value)} placeholder='4 months' required/>
                     </label>
 
-                    <label className='reflection-field'>
+                    <label className='form-field'>
                         Student Email
                         <input type='email' value={schoolEmail} onChange={(e) => setSchoolEmail(e.target.value)} placeholder='john.smith@example.com' required/>
                     </label>
                 </section>
 
-                <section className='reflection-card reflection-answers'>
+                <section className='form-card reflection-answers'>
                     <h2>Your reflection</h2>
 
-                    <label className='reflection-field reflection-grow'>
+                    <label className='form-field form-grow'>
                         What is a technical skill you’ve learned and how have you implemented it in your role?
                         <textarea value={skills} onChange={(e) => setSkills(e.target.value)} placeholder='Your response...' required/>
                     </label>
 
-                    <label className='reflection-field reflection-grow'>
+                    <label className='form-field form-grow'>
                         Describe a challenge you encountered and how you resolved it on your work term.
                         <textarea value={challenges} onChange={(e) => setChallenges(e.target.value)} placeholder='Your response...' required/>
                     </label>
 
                     <div className='reflection-support'>
-                        <fieldset className='reflection-rating'>
+                        <fieldset className='form-choice'>
                             <legend>How well supported did you feel by your supervisor?</legend>
 
-                            <div className='reflection-rating-options'>
+                            <div className='form-options'>
                                 {RATINGS.map((value) => (
                                     <label key={value}>
                                         <input
@@ -132,14 +133,14 @@ function CoopReflection() {
                             </div>
                         </fieldset>
 
-                        <label className='reflection-field'>
+                        <label className='form-field'>
                             Explain why
                             <textarea value={explanation} onChange={(e) => setExplanation(e.target.value)} placeholder='Your response...' required/>
                         </label>
                     </div>
 
-                    <div className='reflection-actions'>
-                        {pageError && <p className='reflection-error' role='alert'>{pageError}</p>}
+                    <div className='form-actions'>
+                        {pageError && <p className='form-error' role='alert'>{pageError}</p>}
                         <button type='submit'>Submit reflection</button>
                     </div>
                 </section>

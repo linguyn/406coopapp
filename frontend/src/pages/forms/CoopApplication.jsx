@@ -1,219 +1,168 @@
-import './CoopApplication.css'
-import AuthLayout from '../../components/auth-layout/AuthLayout';
-import { signIn } from '../../services/authService';
+import './StudentForm.css';
+import './CoopApplication.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import StudentNavbar from '../../components/student-navbar/StudentNavbar';
 import { applicationSubmit, updateApplication, getID } from '../../services/formServices';
-import { useAuth } from '../../context/authContext';    
+import { useAuth } from '../../context/authContext';
 
-function Application() {
-    const { userData, setUserData } = useAuth();  
-    const [firstName, setFirstName] = useState('');
-    const [lastName, setLastName] = useState('');
-    const [schoolEmail, setSchoolEmail] = useState('');
-    const [studentId, setStudentId] = useState('');
-    const [permission, setPermission] = useState('');
-    const [paragraph, setParagraph] = useState('');
-    const [github, setGithub] = useState('');
-    const [file, setFile] = useState(null);
+const MAX_WORDS = 150;
+
+const ELIGIBILITY = [
+    { label: 'Yes', value: true },
+    { label: 'No', value: false }
+];
+
+const NEXT_STEPS = [
+    { title: 'Send your application', text: 'Fill in this form' },
+    { title: 'Coordinator review', text: 'Your status page shows the result' },
+    { title: 'Interviews', text: 'Meet with employers' },
+    { title: 'Placement', text: 'Your work term begins' }
+];
+
+function CoopApplication() {
+    const { userData, setUserData } = useAuth();
+    const navigate = useNavigate();
+    const [firstName, setFirstName] = useState(userData?.firstName || '');
+    const [lastName, setLastName] = useState(userData?.lastName || '');
+    const [schoolEmail, setSchoolEmail] = useState(userData?.email || '');
+    const [studentId, setStudentId] = useState(userData?.studentId || '');
+    const [eligibility, setEligibility] = useState(null);
+    const [reason, setReason] = useState('');
+    const [portfolioLink, setPortfolioLink] = useState('');
     const [pageError, setPageError] = useState('');
-    const navigate = useNavigate(); 
 
+    const wordCount = reason.trim() ? reason.trim().split(/\s+/).length : 0;
+    const isTooLong = wordCount > MAX_WORDS;
 
-    const handleSubmit = async (e) => { 
-        e.preventDefault(); 
-        /*if (!file) {
-            setPageError("Please upload your resume");
-            return;
-        }*/
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setPageError('');
 
-        if (typeof permission !== 'boolean') {
-            setPageError('Eligibility must be true or false');
+        if (isTooLong) {
+            setPageError(`Please keep your answer to ${MAX_WORDS} words or less`);
             return;
         }
 
-        try { 
+        const application = {
+            firstName,
+            lastName,
+            schoolEmail,
+            studentId,
+            eligibility,
+            reasonToApply: reason,
+            portfolioLink
+        };
+
+        try {
             const res = await getID(userData.email);
-            const data = res.data
+            const id = res.data?.applications?.[0]?._id;
 
-            const id = data?.applications?.[0]?._id;
-
-            let response; 
-
-            if (!data?.applications?.length) {
-                response = await applicationSubmit({
-                    firstName: firstName,
-                    lastName: lastName,
-                    schoolEmail: schoolEmail,
-                    studentId: studentId,
-                    eligibility: permission,
-                    reasonToApply: paragraph,
-                    portfolioLink: github
-                });
+            if (id) {
+                await updateApplication(id, application);
             } else {
-                response = await updateApplication(id, {
-                    firstName: firstName,
-                    lastName: lastName,
-                    schoolEmail: schoolEmail,
-                    studentId: studentId,
-                    eligibility: permission,
-                    reasonToApply: paragraph,
-                    portfolioLink: github
-                });
-            }
-
-            if (response?.status == 201 || response?.status === 200){
-                if (response.status === 201) {
-                    console.log("Application submitted successfully: ", response.data);
-                    setUserData({ ...userData, status: 'applied' });   
-                    navigate('/applicant/thank-you-page'); 
-                } 
-
-                if (response.status === 200) {
-                    console.log("Application updated successfully: ", response.data);
-                    navigate('/applicant/thank-you-page'); 
+                await applicationSubmit(application);
+                if (userData.isApplicant) {
+                    setUserData({ ...userData, status: 'applied' });
                 }
             }
+
+            navigate('/applicant/thank-you-page');
         } catch (error) {
-            const msg = error.response?.data.message || error.message || "Something went wrong";
+            const msg = error.response?.data?.message || error.message || 'Something went wrong';
             console.error(msg);
             setPageError(msg);
         }
-    }
-
-
-    const handleFileChange = (e) => {
-        if (e.target.files && e.target.files.length > 0) {
-            setFile(e.target.files[0]);
-            console.log('Selected file:', e.target.files[0]);
-        }
     };
 
-
     return (
-        <AuthLayout title='CO-OP APPLICATION'
-                    description='"Fill out the application with your placement details and required documents. Once submitted, your faculty supervisor will review your application for Co-op credit eligibility."'
-                    rightPanel={
-                        
-                        <form id='application-container' onSubmit={handleSubmit}>
-                            <div id='apply-field-1'>
-                                <div className='apply-input-field-1'>
-                                    <label>First Name</label>
-                                    <input type="text"
-                                           value={firstName}
-                                           onChange={(e) => setFirstName(e.target.value)}
-                                           required
-                                           placeholder='First Name (e.g. John)'>
-                                    </input>
-                                </div>
+        <div className='student-homepage-container student-form-page'>
+            <StudentNavbar active='Apply to Co-op'/>
 
-                                <div className='apply-input-field-2'>
-                                    <label>Last Name</label>
-                                    <input type="text"
-                                           value={lastName}
-                                           onChange={(e) => setLastName(e.target.value)}
-                                           required
-                                           placeholder='Last Name (e.g. Smith)'></input>
-                                </div>
+            <div className='application-layout'>
+                <form className='form-card' onSubmit={handleSubmit}>
+                    <h1>Apply to Co-op</h1>
+
+                    <div className='application-row'>
+                        <label className='form-field'>
+                            First Name
+                            <input type='text' value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder='John' required/>
+                        </label>
+
+                        <label className='form-field'>
+                            Last Name
+                            <input type='text' value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder='Smith' required/>
+                        </label>
+
+                        <label className='form-field'>
+                            Student Email
+                            <input type='email' value={schoolEmail} onChange={(e) => setSchoolEmail(e.target.value)} placeholder='john.smith@example.com' required/>
+                        </label>
+
+                        <label className='form-field'>
+                            Student ID
+                            <input type='text' value={studentId} onChange={(e) => setStudentId(e.target.value)} placeholder='123456789' required/>
+                        </label>
+                    </div>
+
+                    <div className='application-reason'>
+                        <label className='form-field form-grow'>
+                            Why do you want to join the co-op program?
+                            <textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder='Your response...' required/>
+                        </label>
+                        <p className={isTooLong ? 'too-long' : ''}>{wordCount} / {MAX_WORDS} words</p>
+                    </div>
+
+                    <div className='application-row application-row-last'>
+                        <fieldset className='form-choice'>
+                            <legend>Are you eligible to work in Canada?</legend>
+
+                            <div className='form-options'>
+                                {ELIGIBILITY.map((option) => (
+                                    <label key={option.label}>
+                                        <input
+                                            type='radio'
+                                            name='eligibility'
+                                            checked={eligibility === option.value}
+                                            onChange={() => setEligibility(option.value)}
+                                            required
+                                        />
+                                        <span>{option.label}</span>
+                                    </label>
+                                ))}
                             </div>
+                        </fieldset>
 
+                        <label className='form-field'>
+                            GitHub/Portfolio Link (optional)
+                            <input type='text' value={portfolioLink} onChange={(e) => setPortfolioLink(e.target.value)} placeholder='https://github.com/username'/>
+                        </label>
+                    </div>
 
-                            <div id='apply-field-2'>
-                                <div className='apply-input-field-1'>
-                                    <label>Student Email</label>
-                                    <input type="email"
-                                           value={schoolEmail}
-                                           onChange={(e) => setSchoolEmail(e.target.value)}
-                                           required
-                                           placeholder='123@example.com'>
-                                    </input>
+                    <div className='form-actions'>
+                        {pageError && <p className='form-error' role='alert'>{pageError}</p>}
+                        <button type='submit'>Submit application</button>
+                    </div>
+                </form>
+
+                <aside className='application-steps'>
+                    <h2>What happens next</h2>
+
+                    <ol>
+                        {NEXT_STEPS.map((step, index) => (
+                            <li key={step.title}>
+                                <span className='application-step-number'>{index + 1}</span>
+                                <div>
+                                    <h3>{step.title}</h3>
+                                    <p>{step.text}</p>
                                 </div>
-                                            
+                            </li>
+                        ))}
+                    </ol>
+                </aside>
+            </div>
+        </div>
+    );
+}
 
-                                <div className='apply-input-field-2'>
-                                    <label>Student ID</label>
-                                    <input type="text"
-                                           value={studentId}
-                                           onChange={(e) => setStudentId(e.target.value)}
-                                           required
-                                           placeholder='e.g. 123456789'></input>
-                                </div>
-                            </div>
-
-
-                            <div id='apply-field-3'>
-                                <div className='apply-input-field-1'>
-                                    <label>Are you eligible to work in Canada/have your work permit?</label>
-                                    <input type='text' 
-                                           value={String(permission)}
-                                           onChange={(e) => {
-                                                   const raw = e.target.value;
-                                                    const value = raw.trim().toLowerCase();
-
-                                                    if (value === 'true') setPermission(true);
-                                                    else if (value === 'false') setPermission(false);
-                                                    else setPermission(raw); 
-                                                }}
-                                           placeholder='true/false (must be boolean value)'
-                                           required
-                                    />
-                                </div>
-                            </div>
-
-                            <div id='apply-field-4'>
-                                <div className='apply-input-field-1'>
-                                    <label>Why do you want to join the co-op program? (150 words max)</label>
-                                    <input type='text' 
-                                           value={paragraph}
-                                           onChange={(e) => setParagraph(e.target.value)}
-                                           placeholder='Your response...'
-                                           required
-                                    />
-                                </div>
-                            </div>
-
-                            <div id='apply-field-5'>
-
-                                <div className='apply-input-field-1'>
-                                    <label>Github/Portfolio Link (optional)</label>
-                                    <input type='text' 
-                                           value={github}
-                                           onChange={(e) => setGithub(e.target.value)}
-                                           placeholder='Your response...'
-                                    />
-                                </div>
-
-                                <div className='apply-input-field-2'>
-                                    <label>Resume</label>
-                                    <div className='file-button-container'>
-                                        <input className='custom-file-button' type='file' accept='.pdf,.doc,.docx'
-                                            onChange={handleFileChange}
-                                            required/>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-
-
-                            <div id='apply-field-6'>
-                                {pageError && (
-                                        <div className='register-error'>
-                                        <p className='apply-error'>{pageError}</p>
-                                        </div>
-                                    )}
-                                <button className='blue-button'>Submit</button>
-                            </div>
-                            
-
-                            
-                        </form>
-                    }
-        
-        
-        />
-
-    ); 
-} 
-
-
-export default Application;
+export default CoopApplication;
