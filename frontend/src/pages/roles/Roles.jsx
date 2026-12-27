@@ -15,7 +15,7 @@ function Roles () {
             </header>
 
             <main className='roles-main'>
-                <h1>Welcome to co-op</h1>
+                <h1>Welcome to Co-Op</h1>
 
                 <div className='roles-cards'>
                     <section className='roles-card roles-student'>

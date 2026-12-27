@@ -121,7 +121,7 @@ function UserList(props){
 
     return(
         
-        <div className='main-page'>
+        <div className='main-page user-list'>
 
             <div className='main-box'>
 
@@ -178,11 +178,11 @@ function UserList(props){
 
                 <div className='bottom-header'>
                     <h2>{currentPage} of {totalPages}</h2>
-                    <button className='page-button'>
-                        <img src={LeftArrowIcon} onClick={prevPage} disabled={currentPage === 1}></img>
+                    <button className='page-button' aria-label='Previous page' onClick={prevPage} disabled={currentPage === 1}>
+                        <img src={LeftArrowIcon} alt=''></img>
                     </button>
-                    <button className='page-button'>
-                        <img src={RightArrowIcon} onClick={nextPage} disabled={currentPage === totalPages}></img>
+                    <button className='page-button' aria-label='Next page' onClick={nextPage} disabled={currentPage >= totalPages}>
+                        <img src={RightArrowIcon} alt=''></img>
                     </button>
                     
                     

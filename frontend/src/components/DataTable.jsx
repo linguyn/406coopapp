@@ -230,12 +230,12 @@ function DataTable(props) {
                     <tbody>
                     {users.map((item) =>(
 
-                        <tr key={item.id} className="table-row">
+                        <tr key={item.id} className="table-row" onDoubleClick={() => handleRowClick(item.id)}>
                     
                             {listType.map((column) =>(
                                 <td key={column.id} className="table-cell">
                                     {column.KEY === "fullName" ? (
-                                        <span className="clickable-name" onClick={() => handleRowClick(item.id)}>
+                                        <span className="clickable-name">
                                             {item[column.KEY] ?? "N/A"}
                                         </span>
 
